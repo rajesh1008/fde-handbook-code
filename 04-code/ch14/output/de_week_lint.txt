@@ -1,0 +1,4 @@
+lint through day 18: 2 finding(s)
+  PATH-UNASKED fax: 0 of 29 questions answered through day 18 name this path
+  PATH-UNWALKED fax: no steps walked through day 18
+lint through day 19: clean

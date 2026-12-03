@@ -1,0 +1,13 @@
+=== Lab 1: Procurement Questionnaire & Evidence Dependencies (AC-2234, synthetic) ===
+
+[v1] eval_day=45 | ready=2/6 | critical_path=47d | contract_ready=False | deploy_ready=False
+  - PQ1_NO_APPROVER [Model Risk]: buying center 'Model Risk' has no named approver
+  - PQ11_STALE_EVIDENCE [Q-02]: evidence 'EV-SOC2-01' is stale (44d > 30d limit)
+  - PQ6_UNNAMED_OWNER [Q-05]: answer has no named engineering owner
+  - PQ10_UNPRODUCED_EVIDENCE [Q-05]: evidence 'EV-EVAL-01' has not been produced
+  - PQ12_UNVERIFIED_EVIDENCE [Q-05]: evidence 'EV-EVAL-01' is unverified draft
+  - PQ5_VERBAL_ASSURANCE [Q-06]: verbal assurance offered instead of technical evidence
+  - PQ13_UPSTREAM_BLOCKED [Q-04]: blocked by upstream question(s): Q-02
+
+[v2] eval_day=45 | ready=6/6 | critical_path=47d | contract_ready=True | deploy_ready=True
+  - PASS: all buying centers, evidence items, and dependency links verified.

@@ -1,6 +1,6 @@
 """Shared helpers for the Chapter 6 figures (prompt 003.1 figure rules, house style 03-figures/book.mplstyle).
 
-Render all: /workspace/books/.venv/bin/python 05-build/tools/render_figures.py ch06
+Render all: python 05-build/tools/render_figures.py ch06
 Data: every plotted number comes from the chapter lab (04-code/ch06), a labeled deterministic stand-in.
 Figure numbers, titles and captions live in the manuscript, never inside the image.
 """

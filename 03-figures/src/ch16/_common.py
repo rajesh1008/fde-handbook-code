@@ -1,5 +1,5 @@
 """Shared helpers for the Chapter 16 figures (prompt 003.1 figure rules; 03-figures/style.md).
-Render all: /workspace/books/.venv/bin/python 05-build/tools/render_figures.py ch16
+Render all: python 05-build/tools/render_figures.py ch16
 Data: every plotted number is read from the lab's own printed output, 04-code/ch16/output/*.txt, which
 04-code/ch16/make_outputs.sh regenerates from the scripts. The pipeline is the labeled extractor stand-in and the
 real files are the labeled stand-in sample. Figure numbers and captions live in the manuscript, never in the image."""

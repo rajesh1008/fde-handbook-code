@@ -2,7 +2,7 @@
 
 Deterministic stand-in. Nothing here is Caldwell data and nothing calls a model: documents, fields, the model's
 stated confidence, the evidence signals, the expert labels and the reviewers' behavior are generated from hashes in
-`world.py` so that every number in the chapter re-runs exactly. Run `./make_outputs.sh` (uses `/workspace/books/.venv`).
+`world.py` so that every number in the chapter re-runs exactly. Run `./make_outputs.sh` (uses `$PY`, default `python3`).
 
 | Listing | File | Output | Section |
 |---|---|---|---|

@@ -1,4 +1,4 @@
-"""Tests for the Chapter 6 lab (run: /workspace/books/.venv/bin/python -m pytest -q test_ch06.py)."""
+"""Tests for the Chapter 6 lab (run: python -m pytest -q test_ch06.py)."""
 import pytest
 import caldwell_discovery as cd
 from discovery import DiscoveryLog, Note, NoteRejected, naive_coverage, permission_gaps, Step

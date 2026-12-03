@@ -1,0 +1,4 @@
+customer             tax P10 to P90, rho 0         rho 0.4  ratio  ratio
+Caldwell Mutual              0.81 to 1.02     0.77 to 1.07   1.26   1.38
+Greystone Health             1.34 to 1.77     1.27 to 1.86   1.32   1.46
+Pennant Logistics            2.90 to 3.72     2.75 to 3.90   1.28   1.42

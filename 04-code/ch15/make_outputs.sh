@@ -2,7 +2,7 @@
 # Regenerates every output pasted into Chapter 15. Run from anywhere.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for s in day47_status escalate_day47 register_card failure_key_removed plumbing_check greystone_day112 ladder_dates weekly_progress; do
   "$PY" "$s.py" > "output/$s.txt"

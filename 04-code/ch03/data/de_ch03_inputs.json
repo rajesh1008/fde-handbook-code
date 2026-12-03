@@ -1,0 +1,44 @@
+{
+ "_provenance": "Definitive Edition DE-003, Chapter 3. Day numbers for when each item was opened or due come from the Chapter 3 narrative (fictional Caldwell Mutual engagement): data request day 3, finding and gateway key request day 4, D-3 due day 9, D-1 due day 8, day-6 meetings, the replayed week of Section 3.11. ALL DURATIONS ARE ILLUSTRATIVE (triangular low, mode, high in calendar days), chosen by the author to be plausible for a regulated insurer; they are not measured. The subscription rate is the contract fixture ($133,000 a month). The action inventories are illustrative designs: v0 is what the kickoff deck implied, v1 is what written answers on day 4 of the replayed week would contain.",
+ "subscription_per_month": 133000,
+ "days_per_month": 30,
+ "target": "Architecture Review passed (first of the five gates)",
+ "deal_sheet_gate_day": 15,
+ "field_estimate_gate_day": 64,
+ "scenarios": {
+  "as_run": [
+   {"key": "gold", "name": "Gold set and scoring rule agreed (D-1)", "owner": "Anne Kessler", "not_before": 6, "duration": [2, 2, 4], "deps": []},
+   {"key": "route", "name": "Data request reaches an owner who can say yes", "owner": "FDE (email forwarded six times, rewritten day 6)", "not_before": 3, "duration": [3, 4, 7], "deps": []},
+   {"key": "privacy", "name": "Privacy office approves the sample", "owner": "Caldwell privacy office", "not_before": 0, "duration": [10, 15, 25], "deps": ["route"]},
+   {"key": "finding", "name": "Day-4 finding closed or risk-accepted", "owner": "Priya Natarajan", "not_before": 4, "duration": [7, 14, 40], "deps": []},
+   {"key": "answers", "name": "Written answers to the three questions (D-3)", "owner": "FDE, approved by Laura Finch", "not_before": 4, "duration": [5, 5, 7], "deps": []},
+   {"key": "gateway", "name": "Gateway key for the Northlight workload", "owner": "Priya Natarajan's team", "not_before": 4, "duration": [5, 8, 14], "deps": []},
+   {"key": "sandbox", "name": "Sandbox account provisioned", "owner": "Caldwell cloud team", "not_before": 0, "duration": [5, 7, 14], "deps": ["answers"]},
+   {"key": "firstrun", "name": "First scored run inside Caldwell's gateway", "owner": "FDE; scored by Anne Kessler", "not_before": 0, "duration": [2, 3, 5], "deps": ["gold", "privacy", "gateway", "sandbox"]},
+   {"key": "gate", "name": "Architecture Review passed", "owner": "Priya Natarajan", "not_before": 0, "duration": [5, 10, 20], "deps": ["firstrun", "answers", "finding"]}
+  ],
+  "with_owners": [
+   {"key": "gold", "name": "Gold set and scoring rule agreed (D-1)", "owner": "Anne Kessler", "not_before": 2, "duration": [2, 2, 4], "deps": []},
+   {"key": "route", "name": "Data request reaches an owner who can say yes", "owner": "Anne Kessler (sponsor), privacy office intake", "not_before": 3, "duration": [0.5, 1, 2], "deps": []},
+   {"key": "privacy", "name": "Privacy office approves the sample", "owner": "Caldwell privacy office", "not_before": 0, "duration": [10, 15, 25], "deps": ["route"]},
+   {"key": "answers", "name": "Written answers to the three questions", "owner": "FDE, approved by Laura Finch", "not_before": 1, "duration": [3, 3, 3], "deps": []},
+   {"key": "gateway", "name": "Gateway key for the Northlight workload", "owner": "Priya Natarajan's team", "not_before": 4, "duration": [5, 8, 14], "deps": []},
+   {"key": "sandbox", "name": "Sandbox account provisioned", "owner": "Caldwell cloud team", "not_before": 3, "duration": [5, 7, 14], "deps": ["answers"]},
+   {"key": "firstrun", "name": "First scored run inside Caldwell's gateway", "owner": "FDE; scored by Anne Kessler", "not_before": 0, "duration": [2, 3, 5], "deps": ["gold", "privacy", "gateway", "sandbox"]},
+   {"key": "gate", "name": "Architecture Review passed", "owner": "Priya Natarajan", "not_before": 0, "duration": [5, 10, 20], "deps": ["firstrun", "answers"]}
+  ]
+ },
+ "actions": {
+  "v0_kickoff_deck": [
+   {"name": "read claim document", "system": "intake mailbox and fax server", "cls": "read", "environment": "vendor account", "identity": "Northlight model-provider account", "identity_owner": "vendor", "logs_to": "notebook output folder and the provider's logs", "logs_visible_to_customer": false},
+   {"name": "create claim", "system": "claims system", "cls": "reversible write", "environment": "production", "identity": "northlight-svc", "identity_owner": "vendor", "logs_to": "Northlight's logging", "logs_visible_to_customer": false, "unattended": true},
+   {"name": "send acknowledgment letter", "system": "correspondence service", "cls": "irreversible", "environment": "production", "identity": "northlight-svc", "identity_owner": "vendor", "logs_to": "Northlight's logging", "logs_visible_to_customer": false, "unattended": true}
+  ],
+  "v1_written_answers": [
+   {"name": "read claim document", "system": "intake mailbox and fax server", "cls": "read", "environment": "customer sandbox", "identity": "svc-northlight-intake (Caldwell directory)", "identity_owner": "customer", "logs_to": "Caldwell gateway log, Caldwell retention", "logs_visible_to_customer": true, "stop_owner": "Priya Natarajan"},
+   {"name": "draft claim", "system": "review worklist", "cls": "draft", "environment": "customer sandbox", "identity": "svc-northlight-intake (Caldwell directory)", "identity_owner": "customer", "logs_to": "Caldwell gateway log, Caldwell retention", "logs_visible_to_customer": true, "stop_owner": "Anne Kessler"},
+   {"name": "create claim", "system": "claims system", "cls": "reversible write", "environment": "customer pre-production", "identity": "svc-northlight-intake (Caldwell directory)", "identity_owner": "customer", "logs_to": "Caldwell gateway log and the claims system audit trail", "logs_visible_to_customer": true, "approver": "the adjuster who accepts the draft", "stop_owner": "Priya Natarajan", "undo": "void the claim through the claims system's own void operation, recorded in its audit trail"},
+   {"name": "draft acknowledgment letter", "system": "review worklist", "cls": "draft", "environment": "customer pre-production", "identity": "svc-northlight-intake (Caldwell directory)", "identity_owner": "customer", "logs_to": "Caldwell gateway log, Caldwell retention", "logs_visible_to_customer": true, "stop_owner": "Anne Kessler"}
+  ]
+ }
+}

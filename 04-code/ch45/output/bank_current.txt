@@ -1,0 +1,13 @@
+bank snapshot: 817 questions from 52 chapters; 34 distinct round tags before normalizing
+by round: technical 211, other 134, on-site 129, principal level 92, hiring manager 86, customer panel 71, scenario 52, screen 42
+top competencies: build 51, evaluation 49, governance 48, practice 40, economics 33, delivery 30, discovery 21, scoping 18
+day  1 screen          Q3.1 Q3.2 Q4.1
+day  2 technical       Q2.3 Q2.4 Q2.5
+day  3 technical       Q3.10 Q4.5 Q4.6
+day  4 scenario        Q31.9 Q31.12 Q41.2
+day  5 on-site         Q8.13 Q8.15 Q6.1
+day  6 on-site         Q9.10 Q9.11 Q10.5
+day  7 hiring manager  Q32.7 Q35.11 Q36.13
+day  8 customer panel  Q41.12 Q38.4 Q38.10
+day  9 principal level Q30.2 Q30.3 Q30.4
+day 10 scenario        Q4.11 Q13.4 Q13.13

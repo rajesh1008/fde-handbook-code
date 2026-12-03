@@ -1,0 +1,5 @@
+What one quality point is worth to Bid A, as a price cut with the same effect on its total
+  relative to lowest          $   38,378 a point   A leads
+  linear to lowest (0 at 2x)  $   12,000 a point   leader Bid C; A needs 14.2 quality points to tie
+  linear to budget ($2.0M)    $   30,000 a point   A leads
+  under the budget formula a 5-point answer is worth $150,000 of price; under 'relative to lowest' its value moves with the other bids

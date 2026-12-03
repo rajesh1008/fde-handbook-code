@@ -19,9 +19,9 @@ The reusable code lives in `fieldkit` v1.6 (`04-code/fieldkit/fieldkit/cadence.p
 
 Regenerate:
 
-    bash make_outputs.sh                                # all outputs (uses /workspace/books/.venv)
-    /workspace/books/.venv/bin/python assemble.py       # rebuild 02-manuscript/ch13.md from _draft/ with real code and output
-    /workspace/books/.venv/bin/python ../../05-build/tools/render_figures.py ch13   # figures 13.1 to 13.12 (run from book root)
+    bash make_outputs.sh                                # all outputs (uses your virtual environment)
+    python assemble.py       # rebuild 02-manuscript/ch13.md from _draft/ with real code and output
+    python ../../05-build/tools/render_figures.py ch13   # figures 13.1 to 13.12 (run from book root)
 
 `_draft/p1.md` to `p4.md` are the chapter source; `{{OUT:name}}`, `{{CODE:path:Symbol}}` and `{{HEAD:path:N}}`
 placeholders are resolved by assemble.py so listings and outputs cannot drift from the code.

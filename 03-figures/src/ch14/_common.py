@@ -1,6 +1,6 @@
 """Shared helpers for the Chapter 14 figures (prompt 003.1 figure rules, house style 03-figures/book.mplstyle).
 
-Render all: cd 03-figures/src/ch14 && for f in fig14_*.py; do /workspace/books/.venv/bin/python "$f"; done
+Render all: cd 03-figures/src/ch14 && for f in fig14_*.py; do python "$f"; done
 Data: every plotted number comes from the chapter lab (04-code/ch14). Figure numbers and captions live in the
 manuscript, never inside the image.
 """

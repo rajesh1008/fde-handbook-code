@@ -1,0 +1,20 @@
+Page set: 1200 stand-in page images, 4 fields each (typed text 500, table 244, checkbox form 154, stamp or signature 56, photo of paper 124, handwriting 122)
+Below the legibility floor 0.60: 23 pages
+Relative cost per page (stand-in units): OCR path 1, image path 6
+  strategy      gate   right   wrong   held  asked    cost
+  ocr only       off    3955     845      0      0    1200
+  image only     off    4343     457      0      0    7200
+  image only      on    4293     378    129      0    7200
+  routed         off    4256     452      0     23    4600
+  routed          on    4213     379    116     23    4600
+  Share of accepted values that are right, by page kind:
+    kind                          ocr only        image only  image only +gate            routed      routed +gate
+    typed text                       0.923             0.941             0.947             0.931             0.931
+    table                            0.821             0.910             0.921             0.918             0.931
+    checkbox form                    0.737             0.912             0.928             0.908             0.927
+    handwriting                      0.654             0.840             0.869             0.838             0.878
+    stamp or signature               0.804             0.871             0.885             0.893             0.911
+    photo of paper                   0.716             0.819             0.849             0.823             0.854
+  Routed with the gate against image-only with the gate: cost 64%, wrong values accepted 379 vs 378, sent back to the sender 23
+
+Labeled synthetic (case PI-1121, seed 21): stand-in pages, model behavior and costs; not customer data, not an engagement event.

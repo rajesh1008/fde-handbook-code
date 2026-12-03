@@ -1,0 +1,5 @@
+Caldwell register, day 56
+  open records              3
+  overdue of those          3  (100%)
+  oldest open               D-01  51 days  (3 complete 14-day sprints + 9 days)
+  14-day sprint length and the overdue share are read from the published register; no new events are added

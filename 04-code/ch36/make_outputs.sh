@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 $PY campaign.py --coverage > output/coverage.txt
 $PY campaign.py --suite v2 > output/campaign-v2.txt

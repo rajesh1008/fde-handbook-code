@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 40 quotes. Deterministic: same seeds, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for m in v0 history months v1; do "$PY" rehearse.py "$m" > "output/rehearse_$m.txt"; done
 for s in dispute rerun monitor conventions review audit; do "$PY" "$s.py" > "output/$s.txt"; done

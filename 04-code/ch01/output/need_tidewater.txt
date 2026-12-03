@@ -1,0 +1,13 @@
+Tidewater Couriers: verdict TIME-BOXED PROBE, P(N>0)=0.45, break-even uplift 0.55
+Sensitivity of P(N>0) to the customer's annual benefit V:
+  V x 0.50  P(N>0) = 0.01
+  V x 0.75  P(N>0) = 0.15
+  V x 1.00  P(N>0) = 0.45
+  V x 1.25  P(N>0) = 0.70
+  V x 1.50  P(N>0) = 0.85
+Sensitivity of P(N>0) to FDE hours h:
+  h x 0.50  P(N>0) = 0.97
+  h x 0.75  P(N>0) = 0.76
+  h x 1.00  P(N>0) = 0.45
+  h x 1.25  P(N>0) = 0.20
+  h x 1.50  P(N>0) = 0.07

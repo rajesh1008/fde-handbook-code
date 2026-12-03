@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 46 quotes. Deterministic stand-in: same data, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 "$PY" actuals.py closed > output/actuals.txt
 "$PY" actuals.py all > output/actuals_all.txt

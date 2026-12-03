@@ -1,0 +1,9 @@
+chosen release: no date, town + loss type, k=5
+  rows in the table             105
+  suppressed (groups smaller than k=5)  21  (20%)
+  rows kept                     84
+  groups that remain            7
+  measurable slices              town + loss type (county-generalized)
+  not measurable on this release month or quarter of loss (the date was dropped)
+  cost of keeping a month slice 89 of 105 rows suppressed, against 21 of 105 on the chosen table
+no new quasi-identifiers; the table is the published 200-file release

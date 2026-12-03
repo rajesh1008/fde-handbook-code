@@ -1,0 +1,6 @@
+C-02 bar 99.5%; denominator: documents the system matched to a claim
+  zero false matches in 500 matched documents: exact 95% lower bound 99.40%
+  matched documents needed for zero false matches to demonstrate 99.5%: 598 (rule of three: 600)
+  with   600 matched documents the demonstration rule allows 0 false matches
+  with  1000 matched documents the demonstration rule allows 1 false matches
+  with  2000 matched documents the demonstration rule allows 4 false matches

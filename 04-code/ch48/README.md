@@ -15,5 +15,5 @@ Pennant, Greystone); no live model is called. The arithmetic, the gates and the 
 | `board.py` | the quarterly board scoreboard, per customer; writes `output/data.json` for the figures |
 | `tryit.py a|b|c` | the three Try It Yourself exercises |
 
-Run `./make_outputs.sh` with `/workspace/books/.venv` active. It rewrites `output/*.txt` and runs this lab's tests
+Run `./make_outputs.sh` with `your virtual environment` active. It rewrites `output/*.txt` and runs this lab's tests
 plus the full fieldkit suite into `output/tests.txt`.

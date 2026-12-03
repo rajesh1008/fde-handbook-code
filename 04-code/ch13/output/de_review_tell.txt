@@ -1,0 +1,6 @@
+to tell a 80% practice from a 60% one (vendor and customer risk each 5%, illustrative):
+  items needed (n, c)     60  (pass if at most 17 points are not accepted)
+  sprints of 23 points   3
+  vendor risk at 80%     4.3%
+  customer risk at 60%  4.1%
+  one sprint of 23 is not enough; 3 sprints of that size cover the 60-item plan

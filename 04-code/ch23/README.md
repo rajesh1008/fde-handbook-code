@@ -2,7 +2,7 @@
 
 Deterministic stand-in. Nothing here is Caldwell data: the library (713 files, 6,452 passages), its ACLs, the
 four-version water-loss section CM-WL-07, Anne Kessler's 150 questions and every rate are generated or assumed so
-that each number in the chapter re-runs exactly. Run `./make_outputs.sh` (uses `/workspace/books/.venv`).
+that each number in the chapter re-runs exactly. Run `./make_outputs.sh` (uses `$PY`, default `python3`).
 
 | Listing | File | Output | Section |
 |---|---|---|---|

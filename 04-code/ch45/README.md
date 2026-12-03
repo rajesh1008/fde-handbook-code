@@ -2,7 +2,9 @@
 
 Deterministic stand-in. The loops, scores, transcripts and calibration ratings are fixtures written for this lab
 and shaped like Northlight's hiring records; there is no candidate data and no model call. `bank.py` reads the
-book's own `02-manuscript/interview-bank.md`, so its counts are a snapshot of the bank when it is run.
+book's own `02-manuscript/interview-bank.md`, so its counts are a snapshot of the bank when it is run. That file is not
+in this repository; without it, `bank.py` reads `data/interview-bank_2026-10-31.md` (see `data/PROVENANCE.md`) and
+`make_outputs.sh` writes `output/bank_current.txt`. `output/bank.txt` is the earlier snapshot quoted as Listing 45.17.
 
     ./make_outputs.sh          # regenerates every output the chapter quotes and runs the tests
 

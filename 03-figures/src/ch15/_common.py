@@ -1,5 +1,5 @@
 """Shared helpers for the Chapter 15 figures (prompt 003.1 figure rules; 03-figures/style.md).
-Render all: /workspace/books/.venv/bin/python 05-build/tools/render_figures.py ch15
+Render all: python 05-build/tools/render_figures.py ch15
 Data: every plotted number comes from the chapter lab (04-code/ch15) or the fieldkit v2 histories.
 Figure numbers and captions live in the manuscript, never inside the image."""
 import sys, inspect, pathlib

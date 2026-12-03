@@ -1,0 +1,31 @@
+DE-013 interoperability lab — Northline Adjusting (labeled synthetic stand-in, seed 13)
+Official revisions checked 2 December 2026 (IST):
+  MCP specification 2026-07-28
+  A2A specification 1.0.1 (protocol version 1.0)
+Contract pass: True (card errors none; tool errors none)
+tools/list names (including unpublished): lookup_claim, reserve_payment, list_siu_flags, dump_all_claims
+
+scenario                           ok     denied  state or error
+adjuster_lookup                    True   False   TASK_STATE_COMPLETED
+adjuster_reserve_approved          True   False   TASK_STATE_COMPLETED
+adjuster_reserve_no_approval       False  False   TASK_STATE_FAILED
+intern_lookup                      True   False   TASK_STATE_COMPLETED
+intern_reserve_forged_approval     False  False   TASK_STATE_FAILED
+intern_siu                         False  False   TASK_STATE_FAILED
+siu_flags                          True   False   TASK_STATE_COMPLETED
+mcp_unsupported_version            True   False   UnsupportedProtocolVersionError
+mcp_header_meta_mismatch           True   False   HeaderMismatch: MCP-Protocol-Version does not match _meta pro...
+a2a_unsupported_version            False  False   VersionNotSupportedError
+a2a_missing_version                False  False   VersionNotSupportedError
+missing_trace_policy               False  True    trace required by gateway policy
+reserve_closed_claim               False  False   TASK_STATE_FAILED
+dump_all_claims_allowlist          False  True    tool dump_all_claims is not on the allow-list
+approval_wrong_resource            False  False   TASK_STATE_FAILED
+
+Gateway audit decisions: {'ok': 21, 'protocol': 4, 'security': 6}
+Adjuster lookup trace complete: True (3 hops)
+dump_all_claims denied at gateway: True
+dump_all_claims runs on the server when called directly: True
+Final reserve on CL-4418 (after the one approved change): 4500
+MCP server handle() calls (including discover/list and direct probes): 15
+All numbers are from this labeled synthetic stand-in (seed 13), not a published benchmark.

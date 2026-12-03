@@ -1,0 +1,26 @@
+{
+ "_provenance": "Definitive Edition Chapter 2 lab inputs. Fields marked source come from the C053 manuscript fixtures (Northlight, Caldwell and the others are fictional). Fields marked derived are arithmetic on source values. Fields marked illustrative are synthetic assumptions chosen for teaching and must be replaced with measured values on a real engagement.",
+ "caldwell_workload": {
+  "docs_per_month": {"value": 14800, "basis": "source: Chapter 4 (C053 Ch 6) intake inventory, 14,800 documents a month"},
+  "hands_on_hours_per_month": {"value": 2351, "basis": "source: Chapter 4 (C053 Ch 6), 2,351 hands-on hours a month"},
+  "wage_per_hour": {"value": 46, "basis": "source: Chapter 4 (C053 Ch 6), 46 dollars an hour"},
+  "exception_doc_share": {"value": 0.35, "basis": "source: Chapter 4 (C053 Ch 6), exceptions are 35% of watched documents"},
+  "exception_minute_share": {"value": 0.65, "basis": "source: Chapter 4 (C053 Ch 6), exceptions take 65% of hands-on minutes"},
+  "other_value_per_doc": {"value": 4.5, "basis": "illustrative: value beyond labor (cycle time, leakage) per handled document"},
+  "acv": {"value": 1600000, "basis": "source: Chapter 2, Caldwell ACV"}
+ },
+ "profiles": {
+  "deal sheet": {"inference_cost_per_doc": 0.08, "retry_rate": 0.10, "review_share": 0.10, "review_minutes": 2.0, "exception_share": 0.05, "exception_minutes": 15.0, "basis": "illustrative: what a deal sheet typically assumes"},
+  "field, month 3": {"inference_cost_per_doc": 0.08, "retry_rate": 0.35, "review_share": 0.45, "review_minutes": 4.0, "exception_share": 0.12, "exception_minutes": 15.0, "basis": "illustrative: a plausible early-production reading"},
+  "routine only": {"inference_cost_per_doc": 0.08, "retry_rate": 0.10, "review_share": 0.10, "review_minutes": 2.0, "exception_share": 0.35, "exception_minutes": null, "basis": "derived: the system handles only the routine 65% of documents; exception minutes derived from the source exception mix"},
+  "field, tuned": {"inference_cost_per_doc": 0.08, "retry_rate": 0.15, "review_share": 0.20, "review_minutes": 2.5, "exception_share": 0.06, "exception_minutes": 15.0, "basis": "illustrative: after the review surface and exception routing are fixed"}
+ },
+ "vendor_run": {"platform_per_month": 9000, "sustain_fde_hours": 70, "loaded_rate": 150, "basis": "source: Chapter 2 margin model defaults (run_prod 9,000 dollars a month; 0.5 FTE x 140 hours; 150 dollars an hour)"},
+ "day2_demo": {
+  "caldwell_fields_right_per_doc": {"C01": 7, "C02": 8, "C03": 4, "C04": 5, "C05": 9, "C06": 4, "C07": 8, "C08": 5, "C09": 4, "C10": 4},
+  "fields_per_doc": 10,
+  "demo_set_right": 98, "demo_set_fields": 100,
+  "by_channel": {"email": [29, 40], "fax": [16, 30], "mail": [13, 30]},
+  "basis": "source: 04-code/ch03/output/day2_demo_score.txt (Anne Kessler's day-2 scoring, fixture)"
+ }
+}

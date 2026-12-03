@@ -2,9 +2,9 @@
 # Re-run every Chapter 19 listing and store its output beside the code.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=/workspace/books/.venv/bin/python
+PY=${PY:-python3}
 mkdir -p output
-for s in inventory file_drop mail_queue screen_reliability writeback_failure writeback_fixed reconcile_caldwell pennant_edi; do
+for s in inventory file_drop mail_queue screen_reliability writeback_failure writeback_fixed reconcile_caldwell pennant_edi de_cdc_stream; do
   $PY $s.py > output/$s.txt
 done
 for x in a b c; do $PY tryit.py $x > output/tryit_$x.txt; done

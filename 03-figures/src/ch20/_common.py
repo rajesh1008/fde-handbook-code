@@ -1,5 +1,5 @@
 """Shared helpers for the Chapter 20 figures (prompt 003.1 figure rules; 03-figures/style.md).
-Render all: /workspace/books/.venv/bin/python 05-build/tools/render_figures.py ch20
+Render all: python 05-build/tools/render_figures.py ch20
 Data: every plotted number is read from the lab's printed output, 04-code/ch20/output/*.txt, which
 04-code/ch20/make_outputs.sh regenerates. The gateway is the lab's deterministic stand-in.
 Figure numbers and captions live in the manuscript, never in the image."""

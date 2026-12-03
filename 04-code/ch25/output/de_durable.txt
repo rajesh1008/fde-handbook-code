@@ -1,0 +1,20 @@
+DE-014 durable execution lab — Meridian Disbursement (labeled synthetic stand-in, seed 14)
+Not a published benchmark and not a Caldwell engagement event.
+Case MD-1407; designed payout 1800.
+
+Happy path: completed; posts=1; payout={'case_id': 'MD-1407', 'amount': 1800, 'status': 'posted', 'intent_key': 'payout:MD-1407'}; closed=True; replay_diff=[] (empty)
+Crash after every seq 1..10: all_resumed_once=True
+kill -9 child rc=-9; resume completed; payout={'case_id': 'MD-1407', 'amount': 1800, 'status': 'posted', 'intent_key': 'payout:MD-1407'}
+Partition then heal: during=partitioned; after=completed; posts=1
+Duplicate start: first=completed; second=completed (already finished); posts=1
+Interrupted post_payout: during=interrupted; after=completed; posts=1
+Deadline at notify: cancelled; compensated=True; payout status=voided
+Explicit cancel at notify: cancelled; voided=voided
+Supervisor budget: failed; BudgetExceeded: step budget 3 exhausted; worked=2
+Deadlock: w1=['running', 'running', 'deadlocked', 'DeadlockDetected: w1 -> w2 -> w1']; w2=['running', 'running', 'deadlocked', 'DeadlockDetected: w1 -> w2 -> w1']; cycle=['w1', 'w2', 'w1']
+Livelock: livelocked; LivelockDetected: 6 steps with no committed effect (last state 6e16539261f4)
+Wrong engine pin: failed; PinMismatch: pin mismatch for engine: got 'wrong', expected 'de-014'; payouts={}
+Missing approval: failed; ApprovalDenied: approval required for consequential payout
+Wrong-resource approval: failed; ApprovalDenied: approval token does not bind this action
+Tampered replay diffs: ["item 0: {'key': 'payout:MD-1407', 'action': 'post_payout', 'status': 'applied', 'result': {'amount': 9999}} != {'key': 'payout:MD-1407', 'action': 'post_payout', 'status': 'applied', 'result': {'amount': 1800, 'case_id': 'MD-1407', 'intent_key': 'payout:MD-1407', 'status': 'posted'}}"]
+All numbers are from this labeled synthetic stand-in (seed 14), not a published benchmark.

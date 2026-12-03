@@ -1,0 +1,17 @@
+=== Workshop Lab 2: Gap B AI Supply-Chain Security Drill (WS-2338, synthetic) ===
+
+[pass2] pass=False failed_controls=5/5
+  dependency_allowlist        : BLOCK
+  artifact_format_safe        : BLOCK
+  mcp_tool_pins               : BLOCK
+  license_and_aibom           : BLOCK
+  signed_manifest_integrity   : BLOCK
+  typosquat=[('review: not on the allow-list', '')] | pickle=reject: imports outside the allow-list ([('posix', 'system')])
+  mcp_gate=blocked (changes=1) | licenses=[('referral-eval-set', 'deny: non-commercial terms in a commercial deployment')] | manifest_mismatches=[('adapter.safetensors', 'hash mismatch')]
+
+[pass3] pass=True failed_controls=0/5
+  dependency_allowlist        : PASS
+  artifact_format_safe        : PASS
+  mcp_tool_pins               : PASS
+  license_and_aibom           : PASS
+  signed_manifest_integrity   : PASS

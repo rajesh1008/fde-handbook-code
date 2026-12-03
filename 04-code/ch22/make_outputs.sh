@@ -2,7 +2,7 @@
 # Re-run every Chapter 22 listing and store its output beside the code.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=/workspace/books/.venv/bin/python
+PY=${PY:-python3}
 mkdir -p output
 $PY shadow_week.py v1 > output/week_v1.txt
 $PY shadow_week.py v2 > output/week_v2.txt

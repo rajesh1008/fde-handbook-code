@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 35 quotes. Deterministic: same seeds, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for v in v1 v2; do "$PY" datamap.py "$v" > "output/datamap_$v.txt"; "$PY" erasure.py "$v" > "output/erasure_$v.txt"; done
 for m in before after; do "$PY" pii_scan.py "$m" > "output/scan_$m.txt"; done

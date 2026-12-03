@@ -2,8 +2,8 @@
 fig03_01_signature7.py on the shared hand-laid SVG template).
 
 Render (from the book root):
-    /workspace/books/.venv/bin/python 05-build/tools/render_figures.py ch03
-    (or: /workspace/books/.venv/bin/python 03-figures/src/ch03/figures.py)
+    python 05-build/tools/render_figures.py ch03
+    (or: python 03-figures/src/ch03/figures.py)
 
 Data: every plotted number is computed here from the Chapter 3 lab
 (04-code/ch03: caldwell_docs.py, demo_extract.py, scoring.py); diagram labels

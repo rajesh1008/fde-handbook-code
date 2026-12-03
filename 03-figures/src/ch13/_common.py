@@ -1,6 +1,6 @@
 """Shared helpers for the Chapter 13 figures (prompt 003.1 figure rules, house style 03-figures/book.mplstyle).
 
-Render all: cd 03-figures/src/ch13 && for f in fig13_*.py; do /workspace/books/.venv/bin/python "$f"; done
+Render all: cd 03-figures/src/ch13 && for f in fig13_*.py; do python "$f"; done
 fde_style.save() audits each figure (5.5 in width, aspect <= 3:2, text >= 9 pt, label contrast >= 4.5:1, no alpha,
 no figure numbers in the image) and writes the Kindle PNG (300 ppi, sRGB, RGB), print PDF and SVG, and a manifest.
 Data: every plotted number comes from the chapter lab (04-code/ch13) on its own fixtures.

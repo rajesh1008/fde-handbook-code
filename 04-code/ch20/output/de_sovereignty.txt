@@ -1,0 +1,48 @@
+recorded pins
+--- Caldwell ---
+  region us-east-1  allowed us-east-1, us-west-2
+  pin extract-2026-04  latest in region extract-2026-04  pin is latest true
+  logs customer
+  pin offered inside the rule: aws:us-east-1, aws:us-west-2
+  pin offered outside the rule: azure:eastus2, azure:westus3, gcp:us-central1
+  result: accepted
+--- Greystone ---
+  region westus3  allowed westus3, centralus
+  pin extract-2026-04  latest in region extract-2026-04  pin is latest true
+  logs customer
+  pin offered inside the rule: azure:westus3
+  pin offered outside the rule: aws:us-east-1, aws:us-west-2, azure:eastus2, gcp:us-central1
+  result: accepted
+--- Pennant US ---
+  region us-central1  allowed us-central1
+  pin extract-2026-04  latest in region extract-2026-04  pin is latest true
+  logs customer
+  pin offered inside the rule: gcp:us-central1
+  pin offered outside the rule: aws:us-east-1, aws:us-west-2, azure:eastus2, azure:westus3
+  result: accepted
+--- Pennant EU ---
+  region europe-west4  allowed europe-west4
+  pin extract-2026-01  latest in region extract-2026-01  pin is latest true
+  logs customer
+  pin offered inside the rule: gcp:europe-west4
+  pin offered outside the rule: aws:us-east-1, aws:us-west-2, azure:eastus2, azure:westus3, azure:centralus, gcp:us-central1
+  result: accepted
+naive pin, Pennant EU on extract-2026-04 (the pin the US project uses)
+--- Pennant EU ---
+  region europe-west4  allowed europe-west4
+  pin extract-2026-04  latest in region extract-2026-01  pin is latest false
+  logs customer
+  pin offered inside the rule: none
+  pin offered outside the rule: aws:us-east-1, aws:us-west-2, azure:eastus2, azure:westus3, gcp:us-central1
+  result: REFUSED
+    pin extract-2026-04 is not offered in any allowed region
+Greystone failover region only, same pin as the primary
+--- Greystone failover centralus ---
+  region centralus  allowed centralus
+  pin extract-2026-04  latest in region extract-2026-01  pin is latest false
+  logs customer
+  pin offered inside the rule: none
+  pin offered outside the rule: aws:us-east-1, aws:us-west-2, azure:eastus2, azure:westus3, gcp:us-central1
+  result: REFUSED
+    pin extract-2026-04 is not offered in any allowed region
+the rule refuses a pin it cannot serve in-region even when the same version is the latest elsewhere (us-central1 for P-02; centralus for Greystone's failover). Logs stay in the customer's sink on every recorded estate.

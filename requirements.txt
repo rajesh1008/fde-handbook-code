@@ -1,0 +1,5 @@
+# Companion code for The Forward Deployed Engineer Handbook (Rajesh Ranjan Mahapatra)
+# Minimum versions are the ones the Definitive Edition labs were run with; older versions may work.
+pytest>=8
+numpy>=1.26      # required by the Chapter 30 (C053 numbering) world/cost models and the Chapter 39 duration model
+matplotlib>=3.8  # only needed to re-render figures under 03-figures/

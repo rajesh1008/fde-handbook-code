@@ -1,0 +1,20 @@
+--- Greystone day 89, written review findings as an environment document ---
+  credential: app registration secret, key material held by the vendor
+  egress: wildcard destination *.openai.azure.com
+  private DNS: zone created by the template in the customer's subscription
+  release: draft letters under the app identity, no rights recheck
+--- five-rule IaC pack (the stand-in scanner from iac_check.py) ---
+  findings: 1  no key-based credential
+  of the four written findings: caught 1  missed 3
+  missed: named endpoint only, no wildcard destination, no vendor-created private DNS, on-behalf-of release with a rights recheck
+--- four-rule review pack (identity, named endpoint, DNS, on-behalf-of recheck) ---
+  findings: 4
+    customer-held identity, no vendor-held secret
+    named endpoint only, no wildcard destination
+    no vendor-created private DNS
+    on-behalf-of release with a rights recheck
+  of the four written findings: caught 4  missed 0
+--- the same packs after the four recorded changes ---
+  five-rule pack: 0 finding(s)  clean
+  review pack:    0 finding(s)  clean
+a pack that misses three of four written findings has not encoded the review, even when it correctly flags a vendor-held secret; the review pack has to be in the scanner, and a repair has to rescan every rule

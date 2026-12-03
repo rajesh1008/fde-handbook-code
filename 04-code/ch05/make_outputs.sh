@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=/workspace/books/.venv/bin/python
+PY=${PY:-python3}
 mkdir -p output
 for s in homes economics playbook failure_vendor_playbook_at_integrator reuse disagreements customer_view choose; do
   $PY $s.py >| output/$s.txt

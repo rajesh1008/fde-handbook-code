@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 41 quotes. Deterministic stand-in: same data, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for s in caldwell-before caldwell-after pennant; do "$PY" readiness.py "$s" > "output/readiness_$s.txt"; done
 for v in v1 v2 pennant; do "$PY" routes.py "$v" > "output/routes_$v.txt"; done

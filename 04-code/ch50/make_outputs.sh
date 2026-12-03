@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 50 quotes. Deterministic stand-in: same data, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 "$PY" spread_run.py > output/spread.txt
 for m in clean model_ratio model_calc unlabeled; do "$PY" draft_run.py "$m" > "output/draft_$m.txt"; done

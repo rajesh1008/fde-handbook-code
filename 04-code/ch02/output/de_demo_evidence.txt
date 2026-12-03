@@ -1,0 +1,53 @@
+WHAT THE DAY-2 DEMO PROVED  (Caldwell fixture, scored by Anne Kessler; 95% intervals)
+  Northlight demo set, self-scored : 98/100  Wilson 93%-99%   (typed forms, wrong population)
+  Caldwell, fields as independent  : 58/100  Wilson 48%-67%
+  Caldwell, documents resampled    : 58%  bootstrap 47%-70%   design effect 1.62, effective n 62 fields
+  documents with every field right : 0/10  Wilson 0%-28%
+  by channel:
+    email  29/40  72%  Wilson 57%-84%
+    fax    16/30  53%  Wilson 36%-70%
+    mail   13/30  43%  Wilson 27%-61%
+  planned gold set (the rewritten accuracy claim: 300 documents, production mix), same accuracy and clustering:
+     10 documents    100 fields  effective     62  interval 46%-70%  half-width 11.9 points
+     30 documents    300 fields  effective    185  interval 51%-65%  half-width 7.0 points
+    100 documents   1000 fields  effective    616  interval 54%-62%  half-width 3.9 points
+    300 documents   3000 fields  effective   1848  interval 56%-60%  half-width 2.2 points
+
+SELECTION: a demo drawn from the easiest tenth of inputs (illustrative accuracy curve 0.99 - 0.6 d^2)
+  expected accuracy on the demo slice 98.8%, on the whole population 79.0%
+
+COMPOUNDING: chance a sequential agent task succeeds, steps independent, every step must succeed
+  step reliability        1 st       5 st      10 st      20 st      40 st
+  0.999                  99.9%      99.5%      99.0%      98.0%      96.1%
+  0.99                   99.0%      95.1%      90.4%      81.8%      66.9%
+  0.98                   98.0%      90.4%      81.7%      66.8%      44.6%
+  0.95                   95.0%      77.4%      59.9%      35.8%      12.9%
+  0.9                    90.0%      59.0%      34.9%      12.2%       1.5%
+
+CONSISTENCY: pass^k for one task under independent trials with per-trial success p (pass^k = p^k)
+  p            k=1      k=2      k=4      k=8     k=16
+  0.99       99.0%    98.0%    96.1%    92.3%    85.1%
+  0.95       95.0%    90.2%    81.5%    66.3%    44.0%
+  0.9        90.0%    81.0%    65.6%    43.0%    18.5%
+  0.8        80.0%    64.0%    41.0%    16.8%     2.8%
+  0.6        60.0%    36.0%    13.0%     1.7%     0.0%
+  estimator on recorded trials, 8 runs of one task with 6 successes: pass^1 0.750  pass^2 0.536  pass^4 0.214  pass^8 0.000
+
+ZERO-FAILURE EVIDENCE: consecutive successes needed to claim reliability >= target (95% confidence)
+  0.9       29 trials
+  0.95      59 trials
+  0.98     149 trials
+  0.99     299 trials
+  0.995    598 trials
+  0.999   2995 trials
+
+AT VOLUME: Caldwell's ~682 documents a working day (14,800 a month / 21.7 days), expected failures a day
+  step 0.99  steps  1  task success  99.0%  failures/day    6.8
+  step 0.99  steps  5  task success  95.1%  failures/day   33.4
+  step 0.99  steps 10  task success  90.4%  failures/day   65.2
+  step 0.98  steps  1  task success  98.0%  failures/day   13.6
+  step 0.98  steps  5  task success  90.4%  failures/day   65.5
+  step 0.98  steps 10  task success  81.7%  failures/day  124.8
+  step 0.95  steps  1  task success  95.0%  failures/day   34.1
+  step 0.95  steps  5  task success  77.4%  failures/day  154.3
+  step 0.95  steps 10  task success  59.9%  failures/day  273.7

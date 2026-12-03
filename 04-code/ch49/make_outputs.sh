@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 49 quotes. Deterministic stand-in: same data, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for m in scoreboards daily greystone pennant shared london; do "$PY" retro.py "$m" > "output/$m.txt"; done
 "$PY" fourth.py naive > output/fourth_naive.txt

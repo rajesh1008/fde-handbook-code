@@ -1,0 +1,14 @@
+Labeled synthetic (case GV-2122, seed 22): designed counts and stand-in records; not customer data, not an engagement event.
+Cards v1: 3 cards, 9 findings
+  CD1 SYS-CL: missing section: Never decides
+  CD1 SYS-CL: missing section: Contest path
+  CD4 SYS-CL: limit 'new-to-credit applicants under-represented in validation' has no control or owner
+  CD1 MC-M1: missing section: Factors
+  CD2 MC-M1: claim 'bad rate among approvals 4.27%' lacks scorer, interval
+  CD3 MC-M1: group result '62 and over' has no n
+  CD5 MC-M1: no version pin: the card cannot be matched to what runs
+  CD6 MC-M1: hand-written card: regenerate from the register so it cannot drift
+  CD1 DS-GOLD: missing section: Maintenance
+Cards v2: 3 cards, 0 findings
+Model card sections (Mitchell et al. 2019): Model Details, Intended Use, Factors, Metrics, Evaluation Data, Training Data, Quantitative Analyses, Ethical Considerations, Caveats and Recommendations
+Datasheet sections (Gebru et al. 2021): Motivation, Composition, Collection Process, Preprocessing/cleaning/labeling, Uses, Distribution, Maintenance

@@ -1,0 +1,30 @@
+Labeled synthetic (case GV-2122, seed 22): designed counts and stand-in records; not customer data, not an engagement event.
+Lending: approval impact ratio (62 and over / under 62) with Katz 95% interval, and bad rate among approvals
+  M0 base (with device signal)     IR 0.754 [0.684, 0.830]  bad 4.10%  (+0.00 pts)  within tolerance
+  M1 device signal removed         IR 0.875 [0.803, 0.954]  bad 4.27%  (+0.18 pts)  within tolerance
+  M2 M1 plus cash-flow features    IR 0.952 [0.878, 1.033]  bad 4.98%  (+0.88 pts)  outside tolerance
+  owner's tolerance: +0.25 pts of bad rate; chosen: M1 device signal removed
+Employment screen by sex (reference: Male; 2% exclusion; unknown category 40, reported, not in ratios):
+  Male                                   266/560  rate 0.475  IR 1.000 [0.884, 1.131]  reference
+  Female                                 207/540  rate 0.383  IR 0.807 [0.703, 0.926]  at or above 4/5, interval straddles 4/5
+Employment screen by race (reference: White; 2% exclusion; unknown category 40, reported, not in ratios):
+  White                                  239/520  rate 0.460  IR 1.000 [0.877, 1.141]  reference
+  Asian                                   52/122  rate 0.426  IR 0.927 [0.740, 1.163]  at or above 4/5, interval straddles 4/5
+  Black or African American               84/210  rate 0.400  IR 0.870 [0.720, 1.052]  at or above 4/5, interval straddles 4/5
+  Hispanic or Latino                      92/230  rate 0.400  IR 0.870 [0.724, 1.046]  at or above 4/5, interval straddles 4/5
+  Native Hawaiian or Pacific Islander      6/18   rate 0.333  excluded from ratios (<2% of data); n, rate and the auditor's justification still reported
+Intersections sex x race: 2 cells below 4/5 that neither axis shows alone:
+  Female x Hispanic or Latino                  n=115  IR 0.748 [0.574, 0.975]
+  Female x Black or African American           n=100  IR 0.620 [0.452, 0.850]
+Fairness decision record v1: 10 findings
+  F1 missing field: metrics_not_chosen
+  F1 missing field: lda_search
+  F3 legal frame CFPB-CIRC-2022-03 is withdrawn: CFPB Circular 2022-03 (withdrawn as of 12 May 2025, Federal Register document 2025-08286)
+  F3 legal frame EU-AIA-ORIG-10-5 is superseded: AI Act Article 10(5) as first published (deleted by Regulation (EU) 2026/1744)
+  F4 legal frame NIST-IR-8596 is a draft and cannot be a requirement
+  F5 no record of which metrics were not chosen and why (they cannot all hold at once; Ch 15.18)
+  F6 the performance tolerance must be set by the customer's accountable owner, not the vendor
+  F7 no search for a less discriminatory alternative is recorded
+  F8 applicability of a legal test is recorded by someone other than counsel
+  F9 small groups dropped silently; report them with intervals or as excluded with a reason
+Fairness decision record v2: 0 findings

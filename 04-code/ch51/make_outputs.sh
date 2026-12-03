@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regenerate every printed output in Chapter 51. Deterministic stand-in: no network, no clock, no randomness.
 set -euo pipefail
-cd "$(dirname "$0")"; PY=${PY:-/workspace/books/.venv/bin/python}; mkdir -p output
+cd "$(dirname "$0")"; PY=${PY:-python3}; mkdir -p output
 $PY lint_run.py > output/lint_run.txt
 $PY audit.py > output/audit.txt
 $PY audit.py --brief > output/audit_brief.txt

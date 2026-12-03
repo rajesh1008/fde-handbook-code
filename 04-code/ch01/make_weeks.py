@@ -167,4 +167,4 @@ if __name__ == "__main__":
     write("week_a_caldwell", WEEK_A_CAL, WEEK_A_TICKETS, WEEK_A_COMMITS)
     write("week_b_injected", WEEK_B_CAL, week_b_tickets(), week_b_commits())
     write("week_c_greystone", WEEK_C_CAL, WEEK_C_TICKETS, WEEK_C_COMMITS)
-    print("wrote", sorted(p.name for p in D.iterdir()))
+    print("wrote", sorted(p.name for p in D.iterdir() if p.name.startswith("week_")))  # data/ also holds need_cases.json (DE-001)

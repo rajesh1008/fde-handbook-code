@@ -1,0 +1,43 @@
+Labeled synthetic (workshop replay sets, case WS-1931, seed 19): stand-in extraction outputs, defect counts, repair outcomes, trajectories, volumes and handle times chosen to make the methods visible. Not Caldwell data, not a new engagement event, not a published study and not a vendor's model.
+
+contract c11-intake-extract 1.0.0: 12 fields, 11 required, additionalProperties false, format asserted
+  $schema https://json-schema.org/draft/2020-12/schema
+  rule: water loss carries a cause code (V-118)
+
+replay set: 2,000 C11 outputs, 184 with a designed defect
+  defect class                             n  strict path
+  truncated JSON                          12  1 routed after one repair; 11 valid after one repair (to review band)
+  prose around the JSON                   20  20 valid after one repair (to review band)
+  required field missing                  24  13 routed after one repair; 11 valid after one repair (to review band)
+  property not in the contract            16  16 valid after one repair (to review band)
+  loss type outside the enum              30  6 routed after one repair; 24 valid after one repair (to review band)
+  date not RFC 3339                       28  4 routed after one repair; 24 valid after one repair (to review band)
+  claimant name over 30 characters        10  10 routed: contract says a person
+  wrong JSON type                         14  14 valid after one repair (to review band)
+  citation missing or without a page      18  6 routed after one repair; 12 valid after one repair (to review band)
+  water loss without a cause code         12  4 routed after one repair; 8 valid after one repair (to review band)
+  first-pass validator errors by keyword: additionalProperties 16, enum 30, format 28, maxLength 10, parse 32, pattern 12, required 66, type 14
+
+strict contract (validate, one bounded repair, then a person):
+  valid first pass                             1816
+  valid after one repair (to review band)       140
+  routed after one repair                        34
+  routed: contract says a person                 10
+  repaired but wrong: 12 (6 loss type outside the enum, 3 date not RFC 3339, 2 required field missing, 1 water loss without a cause code), all in the review band, none in proceed
+lenient parser (extract braces, coerce, cut, map; route only what will not parse):
+  accepted, right                                      1885
+  accepted with a wrong value                            85
+  accepted, value without a page citation                18
+  routed: could not parse                                12
+  wrong values by class: 30 loss type outside the enum, 24 required field missing, 12 water loss without a cause code, 10 claimant name over 30 characters, 9 date not RFC 3339
+
+1.0.0 -> 1.1.0 (declared minor): photos_attached added, optional [additive]
+  required bump minor; declared bump is enough
+  claims-core intake draft    breaks: photos_attached (added, optional)
+  router v1.1                 unaffected
+  adjuster review screen      unaffected
+1.0.0 -> 1.2.0 (declared minor): loss_location removed [breaking]; claimant_name maxLength 30 -> 60 [breaking]; loss_type enum widened by ['hail'] [breaking]; loss_address added, required [additive]
+  required bump major; DECLARED BUMP TOO SMALL
+  claims-core intake draft    breaks: loss_location (removed), claimant_name (maxLength 30 -> 60), loss_type (enum widened by ['hail']), loss_address (added, required)
+  router v1.1                 unaffected
+  adjuster review screen      breaks: loss_location (removed), claimant_name (maxLength 30 -> 60), loss_type (enum widened by ['hail'])

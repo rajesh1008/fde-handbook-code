@@ -1,5 +1,5 @@
 """Shared helpers for the Chapter 8 figures (prompt 003.1 figure rules, house style 03-figures/book.mplstyle).
-Render all: /workspace/books/.venv/bin/python 05-build/tools/render_figures.py ch08
+Render all: python 05-build/tools/render_figures.py ch08
 Data: every plotted number comes from the chapter lab (04-code/ch08) on its own deterministic fixtures.
 Figure numbers, titles and captions live in the manuscript, never inside the image."""
 import sys, inspect, pathlib, io, contextlib

@@ -2,7 +2,7 @@
 # Regenerates every output shown in Chapter 27 (deterministic stand-in data; nothing here is Caldwell's).
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=/workspace/books/.venv/bin/python
+PY=${PY:-python3}
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p output
 for s in failure_injection resolution calibrate thresholds floor failclosed notindocs audit drift; do $PY $s.py > output/$s.txt; done

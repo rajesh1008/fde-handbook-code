@@ -1,0 +1,28 @@
+Labeled synthetic (case GV-2122, seed 22): designed counts and stand-in records; not customer data, not an engagement event.
+Crosswalk v1 (imported template): 21 controls, 11 findings
+  X8 GV-01: OSFI-E23: last checked 2026-06-15, more than 90 days before 2026-12-02
+  X6 GV-01: ISO-42001 'A.6.2.4': clause text was not read; map through the customer's own statement of applicability
+  X4 GV-01: SR-11-7 SR 11-7: source is superseded
+  X1 GV-02: no evidence artifact
+  X7 GV-04: EU-AIA 'Art 13': clause not in the read set
+  X4 GV-07: EU-AIA-ORIG-10-5 Art 10(5): source is superseded
+  X4 GV-09: CFPB-CIRC-2022-03 adverse action and complex algorithms: source is withdrawn
+  X9 GV-12: HIPAA-164-316: applicability recorded as 'FDE: logs kept 6 years' by someone other than counsel
+  X2 GV-13: no owner
+  X6 GV-14: SOC2-TSC 'CC7.2': clause text was not read; map through the customer's own statement of applicability
+  X5 GV-14: NIST-IR-8596: a draft cited as a requirement
+Crosswalk v2: 21 controls, 0 findings
+  21 evidence artifacts serve 50 mappings (2.38 sources per artifact)
+  CO-ADMT         final       4 controls
+  ECOA-REGB       final       2 controls
+  EEOC-UGESP      final       1 controls
+  EU-AIA          final       9 controls
+  GDPR            final       5 controls
+  HIPAA-164-316   final       1 controls
+  ISO-42001       not-read    1 controls
+  NIST-AI-100-1   voluntary  13 controls
+  NYC-AEDT        final       1 controls
+  OMB-M-25-21     final       7 controls
+  OSFI-E23        final       1 controls
+  SOC2-TSC        not-read    1 controls
+  SR-26-2         final       4 controls

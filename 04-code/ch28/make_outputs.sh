@@ -2,7 +2,7 @@
 # Regenerates every output the chapter quotes. Deterministic: same seeds, same numbers.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for s in elicit rules_as_tests replay redteam tradeoff loop; do
   "$PY" "$s.py" > "output/$s.txt"

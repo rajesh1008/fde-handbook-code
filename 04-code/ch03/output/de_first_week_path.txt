@@ -1,0 +1,32 @@
+target: Architecture Review passed (first of the five gates); day 1 = kickoff; calendar days; durations illustrative
+deal-sheet plan puts this gate on day 15, the field estimate on day 64 (Section 2.7)
+
+== AS RUN: the week in Sections 3.2 to 3.6 ==
+task                                          owner                              start   end  slack  crit
+Data request reaches an owner who can say yes FDE (email forwarded six times, r    3.0   7.0    0.0   65%
+Written answers to the three questions (D-3)  FDE, approved by Laura Finch         4.0   9.0    6.0    3%
+Day-4 finding closed or risk-accepted         Priya Natarajan                      4.0  18.0    7.0   33%
+Gateway key for the Northlight workload       Priya Natarajan's team               4.0  12.0   10.0    0%
+Gold set and scoring rule agreed (D-1)        Anne Kessler                         6.0   8.0   14.0    0%
+Privacy office approves the sample            Caldwell privacy office              7.0  22.0    0.0   65%
+Sandbox account provisioned                   Caldwell cloud team                  9.0  16.0    6.0    3%
+First scored run inside Caldwell's gateway    FDE; scored by Anne Kessler         22.0  25.0    0.0   67%
+Architecture Review passed                    Priya Natarajan                     25.0  35.0    0.0  100%
+modal schedule: gate on day 35.0; critical path route -> privacy -> firstrun -> gate
+20,000 draws: P50 day 40.9, P80 day 45.6, P95 day 50.4; P(gate by day 15) = 0%, P(by day 45) = 77%
+
+== WITH OWNERS: the replayed week of Section 3.11 ==
+task                                          owner                              start   end  slack  crit
+Written answers to the three questions        FDE, approved by Laura Finch         1.0   4.0    8.0    1%
+Gold set and scoring rule agreed (D-1)        Anne Kessler                         2.0   4.0   15.0    0%
+Data request reaches an owner who can say yes Anne Kessler (sponsor), privacy o    3.0   4.0    0.0   98%
+Gateway key for the Northlight workload       Priya Natarajan's team               4.0  12.0    7.0    1%
+Privacy office approves the sample            Caldwell privacy office              4.0  19.0    0.0   98%
+Sandbox account provisioned                   Caldwell cloud team                  4.0  11.0    8.0    1%
+First scored run inside Caldwell's gateway    FDE; scored by Anne Kessler         19.0  22.0    0.0  100%
+Architecture Review passed                    Priya Natarajan                     22.0  32.0    0.0  100%
+modal schedule: gate on day 32.0; critical path route -> privacy -> firstrun -> gate
+20,000 draws: P50 day 35.6, P80 day 39.6, P95 day 43.5; P(gate by day 15) = 0%, P(by day 45) = 98%
+
+difference: P50 5.3 days, P80 6.0 days; at $4,433 of subscription per calendar day that is $23,361 (P50) to $26,517 (P80) paid before the first gate
+the first five days themselves are no faster in the replay: both weeks end on day 5

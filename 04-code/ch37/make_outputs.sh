@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 37 quotes. Deterministic: same inputs, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for m in aggregate perclass terms evidence order; do "$PY" tracker.py "$m" > "output/tracker_$m.txt"; done
 "$PY" classes.py > output/classes.txt

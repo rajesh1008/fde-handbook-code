@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=/workspace/books/.venv/bin/python
+PY=${PY:-python3}
 "$PY" rerun.py > output/rerun.txt
 "$PY" recalibrate.py > output/recalibrate.txt
 "$PY" escape.py > output/escape.txt

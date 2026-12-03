@@ -2,7 +2,7 @@
 # Regenerates every output the chapter quotes. Deterministic stand-in; no network, no model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for s in headcount profile rubric calibrate pyramid_run pods rotation ladder learn portfolio; do
   $PY $s.py > output/$s.txt

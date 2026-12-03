@@ -1,0 +1,21 @@
+=== Lab 8: Customer-Controlled Final Approval & Public-Sector Assurance (AC-2234, synthetic) ===
+
+[v1] Alderbrook Federal Benefits Pilot (labeled synthetic) | eval_date=2026-12-03 | findings=14 | pass=False
+  - PUB1_NO_AUTHORIZING_OFFICIAL [OMB_A130_ATO]: federal deployment lacks a named agency Authorizing Official (OMB Circular A-130)
+  - PUB3_REV5_TRANSITION_RISK [FedRAMP_NTC0020]: relying on legacy Rev5 pipeline during NTC-0020 closeout; verify CR26 eligibility or FedRAMP 20x path
+  - PUB6_MISSING_ACR [FAR_39_2]: missing completed Accessibility Conformance Report (ACR) built from VPAT under FAR Subpart 39.2
+  - PUB7_UNMITIGATED_A11Y_GAP [WCAG 2.0 AA / 1.4.3 Contrast]: VPAT criterion 'WCAG 2.0 AA / 1.4.3 Contrast' is 'Partially Supports' without remediation owner and target date
+  - PUB7_UNMITIGATED_A11Y_GAP [WCAG 2.0 AA / 2.1.1 Keyboard]: VPAT criterion 'WCAG 2.0 AA / 2.1.1 Keyboard' is 'Does Not Support' without remediation owner and target date
+  - PUB8_ART13_INCOMPLETE [EU_AI_Act_Art13]: Instructions for Use missing Article 13(3) elements: foreseeable_misuse_risks, explainability_capabilities, subgroup_performance_specs, input_data_specs, lifecycle_maintenance_updates, art14_human_oversight_measures, compute_hardware_energy_specs, post_market_monitoring_hooks
+  - PUB10_CO_DEV_DOCS [CO_SB26_189]: developer documentation (intended uses, training data categories, limitations, human review instructions) not delivered
+  - PUB11_CO_RETENTION [CO_SB26_189]: compliance record retention (1y) is below the 3-year statutory period
+  - PUB12_CO_AG_RULES_RECHECK [CO_SB26_189]: no scheduled recheck against finalized Colorado Attorney General implementing rules
+  - PUB13_BADGE_OUT_OF_SCOPE [SOC 2 Type II]: SOC 2 Type II boundary does not cover the specific AI product or pipeline being procured
+  - PUB14_SUBSERVICE_HIDDEN [SOC 2 Type II]: SOC 2 Type II omits third-party model/subservice providers in the system description
+  - PUB15_CCCS_UNMAPPED [SOC 2 Type II]: SOC 2 Type II Complementary Customer Controls (CCCs) are not mapped into SOW responsibilities
+  - PUB15_CCCS_UNMAPPED [ISO/IEC 42001]: ISO/IEC 42001 Complementary Customer Controls (CCCs) are not mapped into SOW responsibilities
+  - PUB16_BADGE_NOT_GATE_EVIDENCE [Assurance_Boundary]: organization-level certificates (SOC 2 / ISO 42001) offered without per-system deployment gate evidence
+  Note: Legal applicability of every statute and regime remains a decision for qualified legal counsel.
+
+[v2] Alderbrook Federal Benefits Pilot (labeled synthetic) | eval_date=2026-12-03 | findings=0 | pass=True
+  Note: Legal applicability of every statute and regime remains a decision for qualified legal counsel.

@@ -1,0 +1,11 @@
+step                                n  silent    rate   95% interval     one-sided 95% upper
+det: policy number                400       0   0.00%    0.00% to  0.92%     0.75%
+det: received date                400       0   0.00%    0.00% to  0.92%     0.75%
+small: document type              400       5   1.25%    0.41% to  2.89%     2.61%
+small: loss cause                 400       9   2.25%    1.03% to  4.23%     3.89%
+frontier: summary statements      400      17   4.25%    2.49% to  6.72%     6.31%
+rules: fast-track routing         400       0   0.00%    0.00% to  0.92%     0.75%
+zero silent errors in n documents shows (one-sided 95%) at most:
+  1.0% silent  needs   299 documents with none silent
+  0.5% silent  needs   598 documents with none silent
+  0.1% silent  needs 2,995 documents with none silent

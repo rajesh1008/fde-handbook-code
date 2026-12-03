@@ -3,8 +3,12 @@ import json, sys, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-sys.path.insert(0, "/workspace/books/fde-handbook/05-build/design")
-ROOT = "/workspace/books/fde-handbook"
+import os
+# Book-project root (holds 00-plan/blueprint.json and 05-build/design/fde_style.py). Neither is shipped in this
+# repository; set FDE_BOOK_ROOT to the book project to regenerate this figure. Defaults to the repository root.
+ROOT = os.environ.get("FDE_BOOK_ROOT", os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+sys.path.insert(0, os.path.join(ROOT, "05-build", "design"))
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 bp = json.load(open(f"{ROOT}/00-plan/blueprint.json"))["chapters"]
 PARTS = [(1,5,"I","Role and economics"),(6,14,"II","Discovery and scoping"),(15,22,"III","Data and systems"),(23,31,"IV","Building on site"),
          (32,38,"V","Gates"),(39,43,"VI","Pilot to hand-over"),(44,47,"VII","Practice"),(48,52,"VIII","Four deployments")]
@@ -40,5 +44,5 @@ for k,(a,b,r,name) in enumerate(PARTS):
 ax.set_xlim(-1.4, 7*3.0+1.3); ax.set_ylim(-8.6, 1.5); ax.axis("off")
 ax.set_title("Chapter dependencies: arrows run from prerequisite to dependent chapter; box shows planned words", fontsize=12, loc="left", color="#1E2329")
 fig.text(.01,.01,"Generated from 00-plan/blueprint.json (Stage 1). Within-Part arrows curve on the left edge; cross-Part arrows run left to right.", fontsize=8, color="#5A6F9C")
-out = f"{ROOT}/03-figures/blueprint/fig-b1-dependencies.png"
+out = os.path.join(OUT_DIR, "fig-b1-dependencies.png")
 fig.savefig(out, bbox_inches="tight", facecolor="white"); print(out)

@@ -1,0 +1,8 @@
+Weekly hours moved per person and per role (v1)
+  role                                       people net h/person net h/role
+  referral coordinators, suburban clinic          5         -2.5      -12.5
+  referral coordinators, downtown clinic          6         -2.5      -15.0
+  prior-authorization clinical reviewers          3         +1.5       +4.5
+  clinic managers                                 2         -0.5       -1.0
+  IT service desk                                 4         +1.0       +4.0
+  total                                          20                   -20.0

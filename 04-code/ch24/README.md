@@ -2,7 +2,7 @@
 
 Deterministic stand-in. Nothing here is Caldwell data: the time-in-tool sample, the option scores, the six source
 latency profiles, the 14 adjusters and their 3,000 results, the 42 pilot surfaces and every rate are generated or
-assumed so that each number in the chapter re-runs exactly. Run `./make_outputs.sh` (uses `/workspace/books/.venv`).
+assumed so that each number in the chapter re-runs exactly. Run `./make_outputs.sh` (uses `$PY`, default `python3`).
 
 | Listing | File | Output | Section |
 |---|---|---|---|

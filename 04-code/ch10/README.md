@@ -5,7 +5,7 @@
 ## Run
 
 ```bash
-source /workspace/books/.venv/bin/activate
+source .venv/bin/activate   # your own virtual environment
 cd 04-code/ch10
 bash make_outputs.sh          # writes output/*.txt
 pytest -q test_ch10.py ../fieldkit/tests/test_integration.py

@@ -2,7 +2,7 @@
 # Re-run every Chapter 18 listing and store its output beside the code.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=/workspace/books/.venv/bin/python
+PY=${PY:-python3}
 mkdir -p output
 for s in sunday_rotation deprecation version_drift framework_header allowlist greystone_capability; do
   $PY $s.py > output/$s.txt

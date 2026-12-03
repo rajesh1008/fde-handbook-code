@@ -1,0 +1,11 @@
+Labeled synthetic (case GV-2122, seed 22): designed counts and stand-in records; not customer data, not an engagement event.
+Purpose register v1: 9 purposes, 7 findings
+  DP3 P1: Art 35(3) screen hit (a) with no DPIA recorded
+  DP5 P3: reuses data collected for P2 with no compatibility assessment
+  DP2 P5: special-category data with no Art 9 condition recorded
+  DP1 P7: no lawful basis recorded by the privacy owner
+  DP7 P7: no retention schedule row
+  DP6 P8: no accountable owner
+  DP4 P9: no DPIA screening decision recorded
+Purpose register v2: 9 purposes, 0 findings
+Art 35(3) screen P1: hits ['a']; DPIA done

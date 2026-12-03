@@ -1,0 +1,7 @@
+stratum (published n)                       n  successes   95% interval      one-sided 95% lower
+mailed first notices in the 200, if 6/6     6          6    54.1% to 100.0%     60.7%
+mailed first notices in the 300 plan, if 20/20   20         20    83.2% to 100.0%     86.1%
+6/6 includes both 60% and 80%: yes
+20/20 lower bound is 83.2%, just above 80% — optimistic only, not an observed accuracy
+if 19 of 20 succeeded (illustrative, not a Caldwell count):  75.1% to  99.9%, which includes 80%
+n is the published count; 6/6 and 20/20 are the optimistic case (every item correct), not an observed Caldwell accuracy. The interval is exact Clopper-Pearson, the same arithmetic Sections 6.4 and 8.11 used

@@ -4,7 +4,7 @@
 
 **Failure injection.** Pennant's EU project runs in `europe-west4`, which does not yet offer the pinned `extract-2026-04`. A deployment that asks for `extract@latest` gets `extract-2026-01` and the suite still passes. `fieldkit.estates.resolve_pin` refuses the substitution and lists the three options. Greystone's first deploy comes from Northlight's sandbox template (static key, public access, missing tags, an old `api-version`). An automated IaC repair loop then drops a diagnostics block while it fixes public access.
 
-Run everything with `bash make_outputs.sh` (venv: `/workspace/books/.venv`). Outputs land in `output/`.
+Run everything with `bash make_outputs.sh` (venv: `your virtual environment`). Outputs land in `output/`.
 
 | Script | What it shows | Output |
 |---|---|---|

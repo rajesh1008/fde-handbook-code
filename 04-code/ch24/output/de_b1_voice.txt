@@ -1,0 +1,13 @@
+Voice intake: word error rate against critical-slot error (400 stand-in first-notice calls, case VX-1321)
+  general model            WER 3.1%; wrong policy 91, phone 99, loss day 22; calls with any wrong slot 180/400
+  digit grammar on slots   WER 2.4%; wrong policy 32, phone 28, loss day 3; calls with any wrong slot 57/400
+  Read-back confirmation (caller catches a wrong read-back 85% of the time; keypad after two failed attempts):
+    general model            slots wrong after confirmation 40/1200; read-back turns 1403; keypad entries 30
+    digit grammar on slots   slots wrong after confirmation 8/1200; read-back turns 1257; keypad entries 2
+  Turn latency after the caller stops (10,000 simulated turns, milliseconds):
+    endpoint wait 400 ms: answer p50 2023, p95 3337; callers cut off mid-sentence 39.6%
+    endpoint wait 700 ms: answer p50 2323, p95 3637; callers cut off mid-sentence 10.0%
+    endpoint 700 ms with a pre-synthesized acknowledgement: first sound p50 1129, p95 1270; answer p95 unchanged 3637
+  Barge-in: worst case from the caller's first sound to silence 210 ms (3 voice frames of 30 ms plus a 120 ms playback buffer)
+
+Labeled synthetic (seed 21): stand-in insurer, users, calls and photos; not customer data, not an engagement event.

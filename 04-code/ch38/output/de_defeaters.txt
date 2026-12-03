@@ -1,0 +1,13 @@
+=== Workshop Lab 3: Defeaters & Post-Withdrawal AI-Debris Fallback (WS-2338, synthetic) ===
+
+[pass2] defeaters=2 drills=1 findings=8 pass=False
+  - DEF1_UNAGREED_DEFEATER [D-01]: defeater list not agreed with reviewer before meeting
+  - DEF2_SELF_REVIEW_ONLY [D-01]: assurance claim lacks independent external reviewer check
+  - DEF3_NO_FALSIFIER [D-01]: no reproducible falsifier command attached
+  - DEF4_PROVENANCE_UNDISCLOSED [D-01]: draft provenance (AI vs human) not disclosed in pack
+  - DEF5_UNVERIFIED_OWNER [D-01]: no named human verified the assurance argument
+  - DEB1_NO_MANUAL_FALLBACK [Referral Intake Manual Drafting]: manual fallback procedure missing (AI debris risk)
+  - DEB2_STALE_FALLBACK_DRILL [Referral Intake Manual Drafting]: manual drill last run 75d ago (> 30d cadence)
+  - DEB3_NO_FALLBACK_OWNER [Referral Intake Manual Drafting]: fallback skill-retention drill has no named owner
+
+[pass3] defeaters=2 drills=1 findings=0 pass=True

@@ -1,0 +1,60 @@
+Labeled synthetic (workshop replay sets, case WS-1931, seed 19): stand-in extraction outputs, defect counts, repair outcomes, trajectories, volumes and handle times chosen to make the methods visible. Not Caldwell data, not a new engagement event, not a published study and not a vendor's model.
+
+draft oversight register (roles):
+  I1 on-the-loop medium typed none: document leaves intake for the correspondence queue
+  I2 on-the-loop medium proceed band: draft goes to claims-core with no field review
+  I3 in-the-loop medium review band: a clerk checks the flagged fields
+  I4 in-the-loop high   escalate band: illegible page, guard route or low critical field
+  I5 on-the-loop medium C09 fast-track and adjuster routing (written rules)
+  I6 on-the-loop high   C10 special-investigation indicators
+  I7 in-the-loop high   C05 attaches a document to an existing claim on a fuzzy match
+  I8 in-command  high   router thresholds, rule cards and the release boundary
+  lint: 7 findings
+    I1 R3 on-the-loop with no sampling: nobody looks at a normal day's actions
+    I1 R3 on-the-loop with no alert to a person
+    I2 R5 no named stop and safe state
+    I3 R6 review time objective not tied to a staffing calculation
+    I4 R7 no competence requirement for the reviewer
+    I6 R4 high-stakes decision overseen only on the loop, with no recorded reason
+    I7 R8 irreversible high-stakes action confirmed by one person
+revised register: 0 findings
+
+volumes per day from the shadow bands: review 71.4, escalate 18.9; with contract repairs sent to review (7.0% of documents): review 88.3
+design handle time 1.20 min (40% decide-first at 1.5 min, rest AI-first at 1.0 min, the chapter's 60 s); target P(wait > 30 min) <= 10%, max utilization 80%, shrinkage 30%
+  hour   arrive   load clerks   util  P(wait>30)  scheduled
+  08:00    5.3   0.11      1   0.11       0.000          2
+  09:00   10.6   0.21      1   0.21       0.000          2
+  10:00   12.4   0.25      1   0.25       0.000          2
+  11:00   11.5   0.23      1   0.23       0.000          2
+  12:00    8.8   0.18      1   0.18       0.000          2
+  13:00    7.1   0.14      1   0.14       0.000          2
+  14:00    9.7   0.19      1   0.19       0.000          2
+  15:00    9.7   0.19      1   0.19       0.000          2
+  16:00    7.9   0.16      1   0.16       0.000          2
+  17:00    5.3   0.11      1   0.11       0.000          2
+  peak load 0.25: one clerk meets the wait target; the plan schedules 2 so that breaks and catch-trial calibration have cover
+escalate band: 18.9 documents a day at 4 min = 76 minutes a day at the escalation desk (register I4)
+at the signed in-scope volume (11,244 a month over 21 stand-in working days = 535.4 a day): review 196.1 a day with repairs, peak 27.5 an hour, load 0.55, clerks needed 1, scheduled 2; escalate 42.0 a day = 168 minutes
+catch trials to estimate a 0.80 detection rate within +/-0.10: 62
+catch trials at 3% of review items, shadow volume: 2.6 a day, 23.4 working days to reach 62
+catch trials at 3% of review items, in-scope volume: 5.9 a day, 10.5 working days to reach 62
+
+clerk screen 6 automated WCAG 2.2 findings in v1:
+  1.4.1 (A) field-confidence: meaning carried by color alone
+  2.5.8 (AA) accept-field: target 20x20 CSS px, under 24x24 and not spaced
+  4.1.2 (A) citation-link: no accessible name
+  1.4.3 (AA) route-adjuster: text contrast 2.64:1 below 4.5:1
+  4.1.3 (AA) saved-toast: status message not exposed to assistive technology
+  2.2.1 (A) session: 10-minute time limit cannot be turned off, adjusted or extended
+clerk screen v2: 0 findings (manual checks and an assistive-technology session still owed)
+
+review plan lint, draft: 8 findings
+  P3 missing: catch-trial rate and a detection floor
+  P4 missing: a longest continuous review block in minutes
+  P5 missing: second-review share, kappa floor, dwell floor and cadence
+  P6 missing: reliance measured by confidence band, and the review design for each band
+  P7 missing: automated WCAG 2.2 checks clean, manual checks with an owner, an assistive-technology session
+  P8 missing: unassisted proficiency checks, a rotation onto unassisted work, a takeover drill
+  P11 missing: reviewers consulted on the design, and their workload measured
+  P1 register has 7 open lint findings
+review plan lint, revised: 0 findings

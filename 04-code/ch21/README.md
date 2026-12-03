@@ -1,6 +1,6 @@
 # Chapter 21 lab: data readiness, quality scoring and lineage
 
-Deterministic stand-in: 2,000 synthetic Pennant documents (41 layouts, five kinds, eleven countries) with defects injected at known rates. Run `bash 04-code/ch21/make_outputs.sh` from the project root with `/workspace/books/.venv`; every file in `output/` is regenerated from fixed seeds.
+Deterministic stand-in: 2,000 synthetic Pennant documents (41 layouts, five kinds, eleven countries) with defects injected at known rates. Run `bash 04-code/ch21/make_outputs.sh` from the project root with `your virtual environment`; every file in `output/` is regenerated from fixed seeds.
 
 | Listing | File | Output | What it shows |
 |---|---|---|---|

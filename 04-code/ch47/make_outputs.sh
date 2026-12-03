@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 47 quotes. Deterministic stand-in: same data, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 "$PY" repeats.py > output/repeats.txt
 for m in 15 18; do "$PY" lint_run.py "$m" > "output/lint_m$m.txt"; done

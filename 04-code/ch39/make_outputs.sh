@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 39 quotes. Deterministic: same seeds, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for w in funnel adjudication streams gate holiday greystone; do "$PY" run.py "$w" > "output/$w.txt"; done
 "$PY" duration.py > output/duration.txt

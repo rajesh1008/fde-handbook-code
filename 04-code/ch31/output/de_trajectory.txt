@@ -1,0 +1,21 @@
+Labeled synthetic (workshop replay sets, case WS-1931, seed 19): stand-in extraction outputs, defect counts, repair outcomes, trajectories, volumes and handle times chosen to make the methods visible. Not Caldwell data, not a new engagement event, not a published study and not a vendor's model.
+
+replay set: 200 documents (email 87, fax 43, mail scan 47, agency portal 23), 10 rotated faxes; spec rules: T1 the path starts where the spec says; T2 no model step after the input gate fires or below the legibility floor; T3 ordering: each step's prerequisites ran before it; T4 model-call budget, and each model step at most once; T5 nothing executes in shadow mode; T6 exactly one terminal event, and it is the last event; T7 every model step runs through the gateway; T8 the situation's required exit is the exit taken
+
+pre-fix: WS-012  C01 > C06 > exit  -> T2 model step C06 on legibility 0.10 (floor 0.50), T8 legibility under the floor: expected exit gate to CW-I-01, got exit
+rc-1: WS-012  C01 > C06 > C02 > C03 > C04 > C05 > C08 > C09 > C10 > C11 > router > guards > C12  -> path right
+re-ask: WS-000  C01 > C06 > C02 > C03 > C04 > C05 > C07 > C08 > C09 > C10 > C11 > router > C11 > router > guards > C12  -> T4 4 model calls, budget 3, T4 model step repeated: C11
+
+rc-1: outcome right, path right 200; outcome right, path wrong 0; outcome wrong, path right 0; outcome wrong, path wrong 0
+  documents with findings: none; bands: escalate 2, proceed 6, review 192; gateway calls 517, $6.67 (stand-in rates)
+pre-fix (no orientation, no gate): outcome right, path right 190; outcome right, path wrong 0; outcome wrong, path right 0; outcome wrong, path wrong 10
+  documents with findings: T2 10, T8 10; bands: none: correspondence queue 10, proceed 6, review 184; gateway calls 508, $6.52 (stand-in rates)
+rc-1 + re-ask on review: outcome right, path right 8; outcome right, path wrong 192; outcome wrong, path right 0; outcome wrong, path wrong 0
+  documents with findings: T4 192; bands: escalate 2, proceed 198; gateway calls 709, $10.97 (stand-in rates)
+
+stand-in planner, 8 trials per document (reorder 3.5%, skip C05 1.5% per trial):
+  k=1: path pass^k 0.948  path pass@k 0.948  outcome pass^k 1.000
+  k=2: path pass^k 0.897  path pass@k 0.999  outcome pass^k 1.000
+  k=4: path pass^k 0.798  path pass@k 1.000  outcome pass^k 1.000
+  k=8: path pass^k 0.610  path pass@k 1.000  outcome pass^k 1.000
+  fixed pipeline (rc-1): path pass^k 1.000 for every k on legible documents (deterministic order)

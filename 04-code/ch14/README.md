@@ -1,6 +1,6 @@
 # Chapter 14 lab: Workshop: Scoping Greystone Health in Five Days
 
-Run from this folder with the book's virtual environment (`/workspace/books/.venv/bin/python`). Every script
+Run from this folder with the book's virtual environment (`python3`, or set `PY`). Every script
 prints the output quoted in the chapter; `make_outputs.sh` writes all of it to `output/`.
 
 `fieldkit`: uses current (v0.1.0). The engagement repository and the Greystone access fixture come from

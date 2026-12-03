@@ -2,7 +2,7 @@
 # Regenerates every output Chapter 42 quotes. Deterministic stand-in: same data, same numbers. No model calls.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY=${PY:-/workspace/books/.venv/bin/python}
+PY=${PY:-python3}
 mkdir -p output
 for v in v0 v1; do "$PY" replay.py "$v" > "output/replay_$v.txt"; "$PY" deprecation.py "$v" > "output/deprecation_$v.txt"; "$PY" livestable.py "$v" > "output/livestable_$v.txt"; done
 "$PY" replay.py v1 daily | grep '^DAILY' > output/replay_daily.json.txt

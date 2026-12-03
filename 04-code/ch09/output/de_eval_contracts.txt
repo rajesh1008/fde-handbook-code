@@ -1,0 +1,7 @@
+step                             target reject     n   c  pass at target  pass at reject  scorer
+small: document type               2.0%   4.0%   781  22          95.4%           5.0%  Anne Kessler's adjusters
+small: loss cause                  3.0%   6.0%   519  22          95.7%           5.0%  Anne Kessler's adjusters
+frontier: summary statements       3.0%   6.0%   519  22          95.7%           5.0%  NONE
+lint (first draft): 1 refusal(s)
+  frontier: summary statements: contract has no scorer
+lint (scorer named): clean
