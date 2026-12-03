@@ -1,0 +1,9 @@
+one shared set of 781 documents, every step scored on it (minutes per document are stand-ins)
+  det: policy number                0.5 min     6.5 h
+  det: received date                0.5 min     6.5 h
+  small: document type              0.5 min     6.5 h
+  small: loss cause                 1.0 min    13.0 h
+  frontier: summary statements      6.0 min    78.1 h
+  rules: fast-track routing         0.5 min     6.5 h
+  total scorer hours                          117.2 h  (customer staff time, before any second scoring)
+  rescoring the whole set at a release costs the same again; the 400-document run costs 60.0 h

@@ -1,0 +1,7 @@
+PENNANT day 24  20,000 draws, seed 10; lines drawn with a shared factor
+  fieldkit.integration (independent): hours P10 1,576  P90 1,791; tax 2.90 to 3.72
+  rho  hours P10    P50    P90  tax P10   P50   P90  P90/P10
+  0.0      1,577  1,682  1,793     2.90  3.29  3.72     1.28
+  0.2      1,504  1,677  1,871     2.82  3.27  3.81     1.35
+  0.4      1,453  1,672  1,930     2.75  3.27  3.90     1.42
+  0.6      1,412  1,666  1,981     2.68  3.26  3.98     1.48

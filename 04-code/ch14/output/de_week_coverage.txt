@@ -1,0 +1,8 @@
+  day   answered  name fax   name electronic  walked fax  walked electronic
+   15          3         0                 0           0                   0
+   16         17         0                 0           0                   0
+   17         23         0                 1           0                  25
+   18         29         0                 1           0                  25
+   19         32         3                 2          25                  25
+unanswered after day 19: M16, S12 (neither is a channel question)
+fax is named only on day 19, in M11, M14 and S15; those three answers are the published bank

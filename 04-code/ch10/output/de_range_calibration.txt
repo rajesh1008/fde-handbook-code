@@ -1,0 +1,6 @@
+ten Build Completes, each actual set against its signed P10 to P90
+  ranges exactly calibrated: chance of 3 or more above P90        7.0%
+  P90 really exceeded 1 time in 4: chance of 3 or more above    47.4%
+  ranges exactly calibrated: chance of fewer than 8 inside      32.2%
+  to flag a 1-in-4 miss rate 80% of the time with at most 10% false alarms:
+    31 engagements, flag when more than 5 land above P90 (false alarm 8.3%, detection 82.4%)

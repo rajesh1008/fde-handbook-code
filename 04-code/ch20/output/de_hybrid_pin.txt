@@ -1,0 +1,19 @@
+--- can one dated pin cover every published estate? (catalog at day 75) ---
+version            shareable  refused
+extract-2025-10    true       -
+extract-2026-01    true       -
+extract-2026-04    false      Pennant EU
+--- Pennant US and Pennant EU as a split residency rule ---
+  extract-2025-10: shareable true  ok Pennant US, Pennant EU  refused -
+  extract-2026-01: shareable true  ok Pennant US, Pennant EU  refused -
+  extract-2026-04: shareable false  ok Pennant US  refused Pennant EU
+--- extract-2026-04, where it is offered for each estate ---
+  Caldwell: inside aws:us-east-1, aws:us-west-2  outside residency azure:eastus2, azure:westus3, gcp:us-central1
+  Greystone: inside azure:westus3  outside residency aws:us-east-1, aws:us-west-2, azure:eastus2, gcp:us-central1
+  Pennant US: inside gcp:us-central1  outside residency aws:us-east-1, aws:us-west-2, azure:eastus2, azure:westus3
+  Pennant EU: inside none  outside residency aws:us-east-1, aws:us-west-2, azure:eastus2, azure:westus3, gcp:us-central1
+--- recorded pins, as the sovereignty ledger reads them ---
+  Caldwell: pin extract-2026-04  latest in region extract-2026-04  resolves true
+  Greystone: pin extract-2026-04  latest in region extract-2026-04  resolves true
+  Pennant US: pin extract-2026-04  latest in region extract-2026-04  resolves true
+  Pennant EU: pin extract-2026-01  latest in region extract-2026-01  resolves true

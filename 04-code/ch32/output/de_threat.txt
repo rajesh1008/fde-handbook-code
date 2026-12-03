@@ -1,0 +1,17 @@
+Threat model extension for drafting agent R4 (stand-in): 13 threats, 8 components
+  by category: {'agent misuse': 4, 'elevation of privilege': 2, 'information disclosure': 1, 'repudiation': 1, 'spoofing': 1, 'tampering': 4}
+  inherent bands {'high': 11, 'medium': 2}; residual bands {'high': 1, 'low': 9, 'medium': 3}
+  TS-01 MCP server (third party)  tampering               16 ->  4 (low)  definition pins; release gate
+  TS-02 MCP server (third party)  agent misuse            12 ->  6 (medium)  description review; executor permissions
+  TS-03 tool results              agent misuse            16 ->  6 (medium)  result quarantine; executor permissions
+  TS-04 tool results              information disclosure  15 ->  5 (low)  result quarantine; output link rule
+  TS-05 memory store              tampering               12 ->  4 (low)  memory gate; provenance on retrieval
+  TS-06 memory store              agent misuse            12 ->  9 (medium)  stored as quoted data; citation rule
+  TS-07 peer agent                spoofing                12 ->  4 (low)  envelope MAC; nonce and window
+  TS-08 peer agent                agent misuse            12 -> 12 (high)  result quarantine on peer content
+  TS-09 executor                  elevation of privilege  15 ->  5 (low)  permission diff gate
+  TS-10 package index             tampering               15 ->  5 (low)  allow-list; hash-pinned lock
+  TS-11 model artifact            tampering               10 ->  5 (low)  hash-pinned manifest; signed manifest; provenance check
+  TS-12 model artifact            elevation of privilege  15 ->  5 (low)  pickle import scan; safetensors only
+  TS-13 training data             repudiation              9 ->  3 (low)  AI-BOM; license policy
+  residual medium or high: ['TS-02', 'TS-03', 'TS-06', 'TS-08']

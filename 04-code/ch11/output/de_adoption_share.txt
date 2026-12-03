@@ -1,0 +1,23 @@
+Share of the week's referrals drafted through the system: 60.7% (1243 referrals, 12 clinics)
+  naive Wilson 95% interval      58.0% to 63.4%
+  clinic-clustered bootstrap 95% 42.2% to 76.0%
+  design effect 43.6; implied intraclass correlation 0.42 at 104 referrals a clinic
+By clinic (week 8): share through the system
+  C06    11/140     8%  active 1/6  <- workaround: logged in, work still done the old way
+  C03    11/88     12%  active 1/4  <- workaround: logged in, work still done the old way
+  C09    15/84     18%  active 1/4  <- workaround: logged in, work still done the old way
+  C11    43/70     61%  active 2/3
+  C07    63/92     68%  active 3/4
+  C12    89/126    71%  active 5/6
+  C04    78/105    74%  active 4/5
+  C08    91/118    77%  active 5/5
+  C02   107/132    81%  active 6/6
+  C10    93/112    83%  active 5/5
+  C01    95/110    86%  active 5/5
+  C05    59/66     89%  active 3/3
+These twelve shares are a census from the system's own logs. To predict the share at clinics not yet
+live, the clinic is the unit of evidence: clinics needed for an interval of the given half-width
+  referrals per clinic   +/-5 points  +/-10 points
+  10                             174            44
+  40                             158            40
+  104                            155            39

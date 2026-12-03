@@ -1,0 +1,13 @@
+Labeled synthetic (case GV-2122, seed 22): designed counts and stand-in records; not customer data, not an engagement event.
+Adverse outcomes v1 (40 declines): reason findings 40, path findings 8, provenance findings 6
+  reason: ('D-001', ['generic reason', 'principal reason missing'])
+  reason: ('D-002', ['principal reason missing', 'reason not among the factors that drove this decision'])
+  path: ('D-003', ['path', 'owner', 'deadline_days'])
+  path: ('D-008', ['path', 'owner', 'deadline_days'])
+  provenance: ('D-001', ['model_pin'])
+  provenance: ('D-008', ['model_pin'])
+Adverse outcomes v2 (40 declines): reason findings 0, path findings 0, provenance findings 0
+Example v2 notice D-001: principal reasons ['recent delinquency']; path: written or online appeal; human re-review; within 30 days
+  provenance: {'input_digest': 'sha256:1464e3b99c58', 'model_pin': 'credit-M1@2026-11-18', 'policy_version': 'CL-POL-7', 'threshold': '0.62', 'reviewer': 'auto with review', 'timestamp': '2026-11-01T10:00:00Z'}
+Appeals: 10 of 40 appealed, 10 replayed from provenance, 4 overturned, 1 past the 30-day deadline
+  overturn causes (feed back to the data owner, Ch 15.19): ['income documents not in the file at decision time', 'stale delinquency record from the bureau feed']

@@ -1,0 +1,36 @@
+== v0: what the kickoff deck implied: 3 actions, 15 findings ==
+  read claim document          identity     runs as Northlight model-provider account, an identity the customer does not own
+  read claim document          logs         logs in notebook output folder and the provider's logs, which the customer cannot see
+  read claim document          environment  runs in vendor account, outside the customer's estate
+  create claim                 identity     runs as northlight-svc, an identity the customer does not own
+  create claim                 logs         logs in Northlight's logging, which the customer cannot see
+  create claim                 stop         nobody named who can stop it
+  create claim                 approval     writes without a named approver per instance
+  create claim                 undo         a reversible write with no stated way to undo it is not reversible
+  create claim                 too early    writes to production in the first week, before any gate
+  send acknowledgment letter   identity     runs as northlight-svc, an identity the customer does not own
+  send acknowledgment letter   logs         logs in Northlight's logging, which the customer cannot see
+  send acknowledgment letter   stop         nobody named who can stop it
+  send acknowledgment letter   approval     writes without a named approver per instance
+  send acknowledgment letter   unattended   an irreversible action runs with nobody watching
+  send acknowledgment letter   too early    writes to production in the first week, before any gate
+
+== v1: the day-4 written answers of the replayed week: 4 actions, 0 findings ==
+  nothing for the architect to find
+
+six questions, 'create claim', v0:
+  Where does this run?              production
+  Under whose identity?             northlight-svc (vendor-owned)
+  Who sees the logs?                Northlight's logging (not visible to the customer)
+  What can it change?               claims system (reversible write)
+  How is a change undone?           NOT STATED
+  Who can stop it?                  NOBODY NAMED
+
+six questions, 'create claim', v1:
+  Where does this run?              customer pre-production
+  Under whose identity?             svc-northlight-intake (Caldwell directory) (customer-owned)
+  Who sees the logs?                Caldwell gateway log and the claims system audit trail
+  What can it change?               claims system (reversible write)
+  How is a change undone?           void the claim through the claims system's own void operation, recorded in its audit trail
+  Who can stop it?                  Priya Natarajan
+

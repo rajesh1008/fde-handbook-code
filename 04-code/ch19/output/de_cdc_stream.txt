@@ -1,0 +1,22 @@
+published Pennant EDI day (same stream as Listing 19.8)
+  interchange: 312 labeled sets; envelope errors 4; unknown codes 3
+  parsed events 305; unique legs 304
+  legs with two intra-day statuses 1 (extra events 1)
+    PL30033325/3: picked_up at 09:35 then arrived at 16:50
+  events earlier than the previous event's stamp: 22 of 305
+  last-write-wins in interchange order agrees with timestamp order: yes
+  vs 02:00 export (published): 293 matched, 9 mismatched, 2 missing
+  claim 'interchange order is event order': REFUSED
+  claim 'each leg appears once': REFUSED
+  claim 'the EDI stream equals the 02:00 export': REFUSED (11 exceptions)
+
+published nightly drop (same totals as Listing 19.3)
+  accepted 26 nights, refused or flagged 4
+  night 9 is a byte-identical snapshot (38,729 rows)
+  night 26 is a missing snapshot
+  naive loader: double_loaded_rows 38,729, silent_misses 1, rows loaded from a bad night 0
+  claim 'a nightly file is already a change log': REFUSED
+
+published mailbox (same totals as Listing 19.2)
+  messages 103; sample documents 88; duplicates 15
+  Message-ID + attachment hash catches 15 of 15; passed on 0

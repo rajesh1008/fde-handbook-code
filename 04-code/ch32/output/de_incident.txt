@@ -1,0 +1,23 @@
+Playbook (draft), 6 steps: 8 lint errors
+  T1: owner 'security team' is not one on-call role on the roster
+  R1: owner 'TBD' is not one on-call role on the roster
+  E1: eradication does not wait for containment
+  E1: eradication does not wait for evidence preservation
+  N1: customer notice waits for recovery
+  no evidence-preservation step
+  a key or token is compromised and no step rotates it
+  recovery does not restore from the pinned manifest
+Playbook (revised), 10 steps: 0 lint errors
+Tabletop timeline, revised playbook (stand-in minutes):
+  D1  detect       0 ->    5  FDE on call                Gateway alert: tool definition changed at runtime
+  T1  triage       5 ->   25  incident commander         Confirm the changed digest and classify severity
+  C1  contain     25 ->   35  platform engineer on call  Disable the server in the gateway allow-list
+  C2  contain     25 ->   40  platform engineer on call  Freeze memory writes from tool results; quarantine items since the last good pin
+  N1  notify      25 ->   55  incident commander         Notify the customer's security lead with what is known
+  P1  preserve    40 ->   70  FDE on call                Preserve traces, tool listings, pins, memory snapshot and gateway logs
+  E1  eradicate   70 ->   95  platform engineer on call  Rotate the envelope key and revoke tokens issued to the server
+  E2  eradicate   70 ->  130  customer security lead     Review and purge quarantined memory items
+  R1  recover    130 ->  220  FDE on call                Restore from the pinned manifest; re-pin the server only after re-review
+  V1  review     220 ->  280  incident commander         Post-incident review; add the attack to the regression suite
+  contained by 40 min; customer notified by 55 min (window 1440); recovered by 220 min; review done by 280 min
+  critical path: D1 -> T1 -> C2 -> P1 -> E2 -> R1 -> V1

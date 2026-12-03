@@ -1,0 +1,17 @@
+Usability test plan lint, rules U1-U10 (case UX-1321, labeled synthetic)
+  draft plan 'claims card usability test v0': 12 findings
+    U2 task T2 has no written success criterion
+    U7 task T2 names the interface ('banner'); say the goal, not the control
+    U7 task T3 names the interface ('Click'); say the goal, not the control
+    U1 task T5 is not drawn from a mapped workflow step
+    U2 task T5 has no written success criterion
+    U3 participants must come from the people who will use the surface, not the team or champions only
+    U4 no participant who uses assistive technology (screen reader, magnifier, voice control)
+    U5 one evaluator codes the sessions; plan two who code independently, then reconcile
+    U6 no severity scale; findings cannot be ranked or gated
+    U8 no consent and recording plan (who keeps recordings, where, until when)
+    U9 no decision rule written before the first session
+    U10 test data 'production export' is not a stand-in or an approved sample (access ladder)
+  revised plan 'claims card usability test v1': 0 findings
+
+Labeled synthetic (seed 21): stand-in insurer, users, calls and photos; not customer data, not an engagement event.

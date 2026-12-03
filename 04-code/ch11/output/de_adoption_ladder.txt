@@ -1,0 +1,9 @@
+Adoption ladder, week 8 of an illustrative twelve-clinic rollout
+  eligible                      56 of 56     100.0%
+  trained                       56 of 56     100.0%
+  logged in                     56 of 56     100.0%
+  used on a real case           49 of 56      87.5%
+  active this week              41 of 56      73.2%
+  work through the system      755 of 1243    60.7%
+  accepted without rewrite     602 of 755     79.7%
+  logins overstate the work moved by a factor of 1.65

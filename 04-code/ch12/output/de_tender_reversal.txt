@@ -1,0 +1,16 @@
+Illustrative tender: quality 60%, price 40%
+  Bid A: quality 80 of 100, price $1,450,000
+  Bid B: quality 70 of 100, price $1,200,000
+  Bid C: quality 40 of 100, price $800,000
+relative to lowest:
+  A and B only:   Bid B 82.0, Bid A 81.1
+  C enters:       Bid A 70.1, Bid B 68.7, Bid C 64.0
+  order of A and B REVERSED by a bid that cannot win
+linear to lowest (0 at 2x):
+  A and B only:   Bid B 82.0, Bid A 79.7
+  C enters:       Bid C 64.0, Bid B 62.0, Bid A 55.5
+  order of A and B unchanged
+linear to budget ($2.0M):
+  A and B only:   Bid A 59.0, Bid B 58.0
+  C enters:       Bid A 59.0, Bid B 58.0, Bid C 48.0
+  order of A and B unchanged

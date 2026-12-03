@@ -1,0 +1,36 @@
+Labeled synthetic (case GV-2122, seed 22): designed counts and stand-in records; not customer data, not an engagement event.
+Retention schedule v1: 15 stores, 8 findings
+  RS3 S01: set 90 d is below the floor 183 d (AI Act Art 26(6) at least six months, if the system is high-risk (counsel))
+  RS5 S01: floor 183 d (AI Act Art 26(6) at least six months, if the system is high-risk (counsel)) exceeds ceiling 90 d (customer privacy notice: operations logs 90 days): escalate to counsel and the records owner
+  RS8 S05: legal hold does not suspend automatic deletion
+  RS6 S06: derived store outlives its source S04 (1460 d > 1095 d) with no recorded reason
+  RS2 S08: no retention period set
+  RS7 S08: holds personal data, cannot erase individual records, and has no erasure plan (retrain, expire or exclude)
+  RS1 S14: no owner
+  RS4 S15: set 365 d is above the ceiling 90 d (AI Act Art 4a(1)(e): delete once bias corrected or at end of retention, whichever first (counsel))
+Retention schedule v2: 15 stores, 0 findings
+Windows (v2): store, set, floor, ceiling
+  S01 prompt and response log                                    set   190 d  floor   183  ceiling   190
+  S02 gateway metadata (no content)                              set   400 d  floor   183  ceiling   730
+  S03 traces (content attributes stripped)                       set    30 d  floor     -  ceiling    30
+  S04 decision records (input digest, score, reasons, reviewer)  set  1095 d  floor  1095  ceiling  2555
+  S05 appeal records                                             set  1095 d  floor  1095  ceiling  2555
+  S06 evaluation and gold sets sampled from decisions            set  1460 d  floor     -  ceiling  1825
+  S07 fine-tune training snapshot (analyst notes)                set   730 d  floor     -  ceiling   730
+  S08 fine-tuned reason-drafting weights                         set   730 d  floor     -  ceiling   730
+  S09 embedding index of policy documents                        set  3650 d  floor     -  ceiling     -
+  S10 credit policy documents                                    set  3650 d  floor     -  ceiling     -
+  S11 backups of S01 and S04                                     set    28 d  floor     -  ceiling     -
+  S12 provider abuse-monitoring store                            set    30 d  floor     -  ceiling    30
+  S13 append-only audit log                                      set  2555 d  floor     -  ceiling  2555
+  S14 support tickets with record extracts                       set   365 d  floor     -  ceiling   365
+  S15 bias-testing extract with special-category data            set    90 d  floor     -  ceiling    90
+Erasure request for one applicant held in S01, S04 and S13 reaches 8 stores:
+  S01: delete records for the subject
+  S04: hold: record the request, suspend deletion, delete at hold release
+  S13: keep the event, lose the person: the log holds keys and hashes, and the fields they point to are erased in S04
+  S11: expire within 28 days, inside the one-month response window; re-apply logged erasures on any restore
+  S05: hold: record the request, suspend deletion, delete at hold release
+  S06: delete records for the subject
+  S07: delete records for the subject
+  S08: retrain from S07 without the subject at the next scheduled refresh (at most 90 days); meanwhile suppress the subject in S06

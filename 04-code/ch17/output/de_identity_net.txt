@@ -1,0 +1,17 @@
+--- design A vs design B, published OBO recheck (04-code/ch17/output/obo_recheck.txt) ---
+results examined 3000  (from 600 searches)
+design A, service account's rights decide: wrongly visible 105  (other unit 83, flagged after the 02:00 view 22)
+design B, on-behalf-of with a rights recheck: wrongly visible 0  withheld 105, each in the customer's log
+acceptance standard: every consequential release is traceable to a person, bounded by that person's delegation, and open to challenge in the customer's log
+design A meets it: no
+design B meets it: yes
+--- first recorded parity day, identity and network share of the failing checks ---
+estate        day  failing  I/N  share  codes
+Caldwell      100        0    0    0%   -
+Pennant EU    102        6    1   17%   I1
+Greystone     113        7    4   57%   I1,I2,I3,N2
+--- Greystone day 113, the seven failing checks by family ---
+  identity I1-I3         3 of 7  I1,I2,I3
+  network N1-N3          1 of 7  N2
+  model M1-M3            1 of 7  M3
+  logs, eval, IaC        2 of 7  E1,C1

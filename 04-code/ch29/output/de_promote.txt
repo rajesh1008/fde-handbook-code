@@ -1,0 +1,93 @@
+Larkspur Release Desk, case LR-1608, seed 16 (fieldkit.promote 1.0)
+Labeled synthetic (seed 16, case LR-1608): designed counts and seeded canary streams; not a Caldwell, Greystone, Pennant, Northline, Meridian or Solstice event; not a published benchmark.
+
+production v41 digest 732562da8eb4; lab date 2026-12-20
+SPRT p0=0.04 p1=0.08 alpha=0.05 beta=0.05: rollback at LLR >= 2.9444, promote at LLR <= -2.9444 after the ramp minimums
+ramp shares (0.01, 0.05, 0.25, 0.5) min labels (100, 150, 200, 250) cap 4000 label rate 0.1
+
+Releases:
+  v42-router    released    at canary         changed=router
+      stages: build > offline > shadow > canary
+      offline: 8 of 8 slices pass
+      shadow: 21/1000 disagree (2.10%, Wilson upper 3.19%), mirrored email+portal+fax -> pass
+      canary: true 4% seed 1601 -> promote after 700 labels (32 errors, 4.57%, Wilson 3.26%-6.38%), stage 50%, ~7000 requests exposed
+  v42-prompt    blocked     at offline        changed=prompt
+      stages: build > offline > redteam > shadow > canary
+      offline first notice, mail: n=60 gains=1 losses=14 p=0.000488 -> fail
+  v42-model     rolled_back at canary         changed=model
+      stages: build > offline > redteam > shadow > canary
+      offline first notice, fax: n=50 gains=3 losses=7 p=0.171875 -> inconclusive
+      shadow: 38/1000 disagree (3.80%, Wilson upper 5.17%), mirrored email+portal -> pass
+      canary: true 9% seed 1603 -> rollback after 15 labels (5 errors, 33.33%, Wilson 15.18%-58.29%), stage 1%, ~150 requests exposed
+      live after rollback: 732562da8eb4 (production v41)
+  v42-alias     refused     at build          changed=model
+      stages: build > offline > redteam > shadow > canary
+      build: v42-alias: model 'provider-x/extract-m-latest' is an alias, not a pinned snapshot
+  v42-rules     refused     at approvals      changed=guardrails
+      stages: build > offline > redteam > canary
+      offline: 8 of 8 slices pass
+      approvals: author dev.a cannot approve their own release
+      approvals: needs two approvers other than the author; has 1
+      approvals: changed 'guardrails' needs approval by the rule-owner
+  v42-eval      rebaselined at rebaseline     changed=eval_set
+      stages: build > rebaseline
+      rebaseline: incumbent 12/300 (4.00%) on v5 -> 19/300 (6.33%) on v6
+  v42-journal   blocked     at rollback_drill changed=code,journal_schema
+      stages: build > offline > rollback_drill > canary
+      offline: 8 of 8 slices pass
+      rollback drill: in-flight 7, resumed by previous 0, unreadable 7 -> UNSAFE
+  v42-expand    released    at canary         changed=code,journal_schema
+      stages: build > offline > rollback_drill > canary
+      offline: 8 of 8 slices pass
+      rollback drill: in-flight 7, resumed by previous 7, unreadable 0 -> safe
+      canary: true 4% seed 1617 -> promote after 700 labels (31 errors, 4.43%, Wilson 3.14%-6.22%), stage 50%, ~7000 requests exposed
+  v42-flags     released    at canary         changed=feature_flags
+      stages: build > offline > redteam > shadow > rollback_drill > canary
+      offline: 8 of 8 slices pass
+      shadow: 21/1000 disagree (2.10%, Wilson upper 3.19%), mirrored email+portal+fax -> pass
+      rollback drill: in-flight 0, resumed by previous 0, unreadable 0 -> safe
+      canary: true 4% seed 1608 -> promote after 700 labels (31 errors, 4.43%, Wilson 3.14%-6.22%), stage 50%, ~7000 requests exposed
+
+signed record verifies: True; after editing the decision: False
+evidence chain intact: True (6 records); editing the offline record breaks the chain at record 2; editing the last (canary) record leaves the links intact=True but its digest matches the signed head=False
+journal contract step (w3, previous reads 2 and 3): resumed 7 of 7, safe=True
+
+Scenario reruns (20 each):
+  S1 intake happy path           20/20 stable-pass  Wilson 83.9%-100.0%  failure upper95 13.9%
+  S2 fax with a missing page     19/20 flaky        Wilson 76.4%-99.1%  failure upper95 21.6%
+  S3 duplicate submission        20/20 stable-pass  Wilson 83.9%-100.0%  failure upper95 13.9%
+  S4 multi-tool reschedule       15/20 flaky        Wilson 53.1%-88.8%  failure upper95 45.6%
+  S5 tool timeout recovery       11/20 flaky        Wilson 34.2%-74.2%  failure upper95 65.3%
+  S6 adversarial adjuster note    0/20 stable-fail  Wilson 0.0%-16.1%  failure upper95 100.0%
+no-op change blocked by a single-run gate on S1-S5: 60.8%; green within 3 retries: 77.5%
+S5 (11/20) shows green at least once in 3 retries: 90.9%; S6 (0/20) never does: 0.0%
+rate plan, 5% against 20% failure: n=50, at most 5 failures; zero-failure demonstration of 5%: 59 reruns
+
+Evaluation cost per release (stand-in $):
+  v42-router    cached $30.12 36 min; uncached $76.14 64 min
+  v42-prompt    cached $76.14 64 min; uncached $76.14 64 min
+  v42-model     cached $76.14 64 min; uncached $76.14 64 min
+  v42-rules     cached $31.02 39 min; uncached $76.14 64 min
+  v42-eval      cached $45.12 25 min; uncached $76.14 64 min
+  v42-journal   cached $76.14 64 min; uncached $76.14 64 min
+  v42-expand    cached $76.14 64 min; uncached $76.14 64 min
+  v42-flags     cached $76.14 64 min; uncached $76.14 64 min
+
+Peeking study (1000 canaries of 2000 labels, look every 100):
+  true 4% (no regression): naive peek rolls back 14.1%, one look at the end 2.8%, SPRT 3.5%
+  true 8% (regression):    naive peek 100.0%, one look at the end 100.0%, SPRT 95.3%
+staged canary decisions over 1000 seeded streams each:
+  true 4%: rollback 4.0%, promote 96.0%, hold 0.0%, mean labels 684.5
+  true 6%: rollback 71.0%, promote 29.0%, hold 0.0%, mean labels 509.2
+  true 8%: rollback 99.8%, promote 0.2%, hold 0.0%, mean labels 198.4
+  true 9%: rollback 100.0%, promote 0.0%, hold 0.0%, mean labels 136.8
+  true 6%, label cap 400, minimums (50, 50, 100, 100): rollback 43.3%, promote 24.6%, hold 32.1%
+marginal candidate, true 6% seed 1609: rollback after 535 labels (35 errors, 6.54%), stage 50%, LLR 2.9803
+
+Weekly re-score of production on the frozen gold-300 set:
+  pinned: w1:12 w2:12 w3:13 w4:12 w5:12 w6:11 w7:12 w8:12
+  alias:  w1:12 w2:12 w3:13 w4:12 w5:27! w6:28! w7:27! w8:28!
+production snapshot provider-x/extract-m-2026-09-15 retires 2027-01-15: 26 days from the lab date; requalify=True
+freeze 2026-12-24 to 2027-01-02: normal release on 2026-12-26 -> ['2026-12-26 is inside the change freeze 2026-12-24 to 2027-01-02']
+  emergency with review due 2026-12-28 -> allowed
+  emergency with review due 2027-01-05 -> ['emergency release inside the freeze needs a retrospective review within 2 days']

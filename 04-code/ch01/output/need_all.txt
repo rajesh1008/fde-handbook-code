@@ -1,0 +1,27 @@
+case                       K     O    dp*  E[dp]  P(N>0)     N P5    N P50    N P95  verdict
+Caldwell Mutual         0.77  0.67   0.07   0.56    1.00    1.89M    3.01M    4.44M  FDE ENGAGEMENT
+Greystone Health        0.83  1.00   0.07   0.55    1.00    2.33M    3.78M    5.70M  FDE ENGAGEMENT
+Pennant Logistics       0.68  0.67   0.12   0.53    1.00     463k     882k    1.43M  FDE ENGAGEMENT
+Harbourline Bank        0.88  1.00   0.10   0.53    1.00    1.41M    2.74M    4.51M  FDE ENGAGEMENT
+Ashby Dental Group      0.16  0.33   0.17   0.07    0.04     -54k     -29k      -2k  SELF-SERVE
+Meridian Retail         0.67  0.67   0.07   0.43    1.00     898k    1.69M    2.76M  NOT READY
+Tidewater Couriers      0.63  0.67   0.55   0.53    0.45    -108k      -9k     105k  TIME-BOXED PROBE
+Kestrel Manufacturing   0.67  0.33   0.12   0.18    0.77    -202k     175k     629k  INTEGRATION PROJECT
+
+Caldwell Mutual: FDE ENGAGEMENT
+  - K=0.77, O=0.67, P(N>0)=1.00 >= 0.7
+Greystone Health: FDE ENGAGEMENT
+  - K=0.83, O=1.00, P(N>0)=1.00 >= 0.7
+Pennant Logistics: FDE ENGAGEMENT
+  - K=0.68, O=0.67, P(N>0)=1.00 >= 0.7
+Harbourline Bank: FDE ENGAGEMENT
+  - K=0.88, O=1.00, P(N>0)=1.00 >= 0.7
+Ashby Dental Group: SELF-SERVE
+  - K=0.16 below 0.35 and 14 peers live without embedded engineers: customer success, not FDE
+Meridian Retail: NOT READY
+  - missing precondition(s): owner, authority; fix these before staffing anyone
+Tidewater Couriers: TIME-BOXED PROBE
+  - shape says FDE (K=0.63, O=0.67) but P(N>0)=0.45 < 0.7: fund a probe with a written exit gate, or decline
+  - vendor and customer disagree: vendor P(N_v>0)=0.73, customer P(N>0)=0.45
+Kestrel Manufacturing: INTEGRATION PROJECT
+  - O=0.33: the buyer is paying for a capability or labour, not an outcome; staff an integrator or professional services unless the product itself must bend

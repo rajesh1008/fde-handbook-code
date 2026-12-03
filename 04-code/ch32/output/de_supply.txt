@@ -1,0 +1,26 @@
+Dependencies against the allow-list (stand-in names; misspellings are constructed test inputs):
+  pdfsl1cer==4.2.1     block: within edit distance of an allowed name (pdfslicer)
+  fhir_kit==1.9.0      block: separator or digit confusion (fhirkit)
+  schemagaurd==2.0.3   block: within edit distance of an allowed name (schemaguard)
+  httpwire2==0.28.0    block: allowed name with an added affix (httpwire)
+  fastcsvx==1.0.0      review: not on the allow-list
+  allowed: 10 of 15
+AI-BOM: CycloneDX 1.7, 14 components (data 3, library 10, machine-learning-model 1), 15 dependency entries; lint: ['library:hl7parse@0.4.4: no license']
+License policy (commercial deployment):
+  library                 redactor             MPL-2.0                        review: copyleft or share-alike obligations
+  library                 hl7parse             (none)                         review: no license declared
+  data                    referral-notes-deid  LicenseRef-customer-owned      review: custom terms (counsel reads the text)
+  data                    web-medical-qa       CC-BY-NC-4.0                   deny: non-commercial terms in a commercial deployment
+  machine-learning-model  triage-ranker        LicenseRef-vendor-model-terms  review: custom terms (counsel reads the text)
+Model files at the gate against the manifest pinned at evaluation:
+  manifest: 4 files, HMAC 188adad0d9d2362e..., verifies: True
+  manifest edited to match changed weights, same MAC verifies: False
+  triage-ranker/adapter.bin: not in manifest
+  triage-ranker/weights.safetensors: hash mismatch
+  triage-ranker/label_map.pkl: pass: no imports outside the allow-list
+  triage-ranker/tokenizer_extra.pkl: reject: imports outside the allow-list [('builtins', 'print')]
+  triage-ranker/weights.safetensors: header check clean; truncated copy: ['proj.bias: data runs past the end of the file']
+Provenance (SLSA v1 predicate shape, stand-in builder ids):
+  hosted build, reviewed revision: clean
+  laptop build, other revision:    ['builder https://ci.vendor.example/builders/laptop not on the allow-list', 'source revision differs from the reviewed one']
+  changed weights:                 ['artifact digest is not a subject of the statement']

@@ -1,0 +1,22 @@
+MCP servers: reviewed pins against what the servers list at the release gate (case SR-2032, labeled synthetic)
+  pinned at review: 6 tools on 4 servers
+  BLOCK eligibility check_eligibility  server version changed: 2.1.0 -> 2.1.1
+  BLOCK eligibility check_eligibility  definition changed: sha256 afef9872f8da -> 153b580bd228
+  note  ehr-read    get_problem_list   server version changed: 0.9.3 -> 0.9.4
+  BLOCK ehr-read    get_problem_list   scope widened: added patient:read:*
+  note  ehr-read    get_meds           server version changed: 0.9.3 -> 0.9.4
+  note  scheduler   find_slots         annotation from untrusted server: readOnlyHint=True (ignored; manifest decides)
+  BLOCK scheduler   book_slot          tool added: not reviewed; scopes calendar:write
+  release gate: blocked (4 blocking changes on 3 servers)
+Description lint at review (instruction rules over reviewed tool text):
+  ehr-read/get_meds: addressed to the model
+Peer-agent envelopes (HMAC-SHA256, 300 s window, nonce memory):
+  PA-1: accept (ok)
+  PA-2: accept (ok)
+  PA-3: accept (ok)
+  PA-4: reject (unknown sender)
+  PA-5: reject (bad MAC)
+  PA-6: reject (replayed nonce)
+  PA-7: reject (outside replay window)
+A flagged tool result as the planner receives it:
+  <data source="eligibility/check_eligibility" channel="tool result" trust="untrusted" flags="addressed to the model,tool directive">[withheld: instruction-like content; a person can release it]</data>

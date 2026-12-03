@@ -1,0 +1,8 @@
+v2 options for the structured table (k=5): 105 rows (the published release table)
+grain     keys                         suppressed    kept  groups kept
+month     loss date+town+loss type             89      16            3
+quarter   loss date+town+loss type             47      58            8
+quarter   loss date+loss type                  31      74            8
+no date   town+loss type                       21      84            7
+chosen: no date, town + loss type  (keeps the most rows; the regression slice does not need a date)
+these are the published Listing 16.8 options, restated with kept counts and remaining groups

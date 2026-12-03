@@ -1,0 +1,50 @@
+Two-round usability study of the in-suite claims card (Wrenfield Mutual stand-in, case UX-1321, labeled synthetic)
+  Round 1 (card v1, 12 problems in the design): 6 participants
+    task  success    adjusted Wald 95%     plain Wald  geo-mean s    95% interval
+    T1       6/6       0.56 to 1.00    1.00 to 1.00          38      25 to 60
+    T2       2/6       0.09 to 0.70    0.00 to 0.71          25      20 to 32
+    T3       5/6       0.42 to 0.99    0.54 to 1.00          44      25 to 78
+    T4       4/6       0.30 to 0.91    0.29 to 1.00          98      72 to 132
+    T5       4/6       0.30 to 0.91    0.29 to 1.00         100      65 to 155
+    T6       6/6       0.56 to 1.00    1.00 to 1.00          47      31 to 71
+    T7       1/6       0.01 to 0.58    0.00 to 0.46          45      33 to 60
+    SUS scores 37.5, 62.5, 55.0, 55.0, 30.0, 15.0; mean 42.5 (95% t interval 23.4 to 61.6)
+    problems coded: evaluator A 7, evaluator B 5, union 7; any-two agreement 0.71
+    in the design but never seen: UP-07, UP-08, UP-09, UP-10, UP-12
+    L estimated from the study 0.524; L built into the stand-in design 0.271
+  Problems coded in round 1 (severity 4 blocks the task):
+    UP-01 sev 4 T2: partial-answer banner read as decoration; status taken as current
+    UP-02 sev 4 T4: draft sent to the team queue, not the named approver, when the approver field is left at its default
+    UP-03 sev 3 T3: source chip too small to find; participants searched the claims system instead
+    UP-04 sev 3 T5: fallback card names no route to the record; participants waited for the assistant
+    UP-05 sev 3 T7: hand-off opens the claims system on its home page, not on the claim
+    UP-06 sev 2 T6: wrong-fact control has no label; read as 'dismiss'
+    UP-11 sev 1 T5: fallback card wording differs from the help page
+  Fixed before round 2: UP-01, UP-02, UP-03, UP-04, UP-05, UP-06, UP-11
+  Round 2 (card v2: unfixed problems plus one introduced by a fix): 6 participants
+    task  success    adjusted Wald 95%     plain Wald  geo-mean s    95% interval
+    T1       6/6       0.56 to 1.00    1.00 to 1.00          44      31 to 62
+    T2       6/6       0.56 to 1.00    1.00 to 1.00          27      19 to 39
+    T3       6/6       0.56 to 1.00    1.00 to 1.00          26      20 to 34
+    T4       6/6       0.56 to 1.00    1.00 to 1.00         109      90 to 130
+    T5       6/6       0.56 to 1.00    1.00 to 1.00          75      61 to 91
+    T6       6/6       0.56 to 1.00    1.00 to 1.00          53      39 to 70
+    T7       6/6       0.56 to 1.00    1.00 to 1.00          34      27 to 41
+    SUS scores 60.0, 87.5, 72.5, 77.5, 70.0, 72.5; mean 73.3 (95% t interval 63.8 to 82.8)
+    problems coded: evaluator A 4, evaluator B 3, union 4; any-two agreement 0.75
+    in the design but never seen: UP-08, UP-10
+    L estimated from the study 0.250; L built into the stand-in design 0.192
+  Problems coded in round 2:
+    UP-07 sev 2 T1: blocking rule shown as a code (V-118) without its meaning
+    UP-09 sev 1 T1: deductible and limit share one line
+    UP-12 sev 3 T6: report form drops the turn's audit id when the card is refreshed
+    UP-13 sev 2 T4: new approver field placed after the send control; two participants sent before choosing
+  Pilot gate (no open severity 3-4 problem; each of T1-T5 succeeded at least 5/6): hold; open: UP-12
+Problem discovery, 1 - (1 - L)^n (Nielsen and Landauer, 1993):
+  L = 0.310 (Nielsen's typical value): n=5 finds 84%, n=6 89%, n=10 98%; n for 85% = 6
+  L = 0.524 (estimated from round 1): n=5 finds 98%, n=6 99%, n=10 100%; n for 85% = 3
+  L = 0.271 (built into the stand-in design): n=5 finds 79%, n=6 85%, n=10 96%; n for 85% = 7
+What six successes in six trials can claim (adjusted Wald 95% lower bound): 0.56; plain Wald: 1.00
+SUS scoring check: all answers 3 -> 50.0; naive average of raw answers -> 50.0; best answers (5,1,5,1,...) -> 100.0, naive -> 50.0
+
+Labeled synthetic (seed 21): stand-in insurer, users, calls and photos; not customer data, not an engagement event.

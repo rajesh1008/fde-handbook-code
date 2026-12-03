@@ -1,0 +1,9 @@
+Labeled synthetic (case GV-2122, seed 22): designed counts and stand-in records; not customer data, not an engagement event.
+U.S. federal agency (OMB M-25-21, Section 508): 8 items, 1 unmapped by the lender's crosswalk, 0 after the overlay
+  gap: US-508 E205.4
+U.S. state or local government (ADA Title II web rule): 1 items, 1 unmapped by the lender's crosswalk, 0 after the overlay
+  gap: ADA-T2 35.200(b)
+Government of Canada (Directive on Automated Decision-Making): 2 items, 2 unmapped by the lender's crosswalk, 0 after the overlay
+  gap: TBS-DADM 6.1 algorithmic impact assessment
+  gap: TBS-DADM 6.4 recourse
+EU public body deploying an Annex III system (AI Act Art 27): 1 items, 0 unmapped by the lender's crosswalk, 0 after the overlay

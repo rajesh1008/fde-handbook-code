@@ -1,0 +1,24 @@
+Change-impact register v0 (as drafted): Greystone Health, pilot go-live day 140; 5 roles; 17 BLOCK, 5 WARN
+  WARN  referral coordinators, suburban clinic: the messenger (Northlight FDE at the training session) is not in their line; news about your own work should come from your own manager
+  BLOCK referral coordinators, suburban clinic: no date on which the people in this role are told
+  BLOCK referral coordinators, suburban clinic: no fallback: nobody has written what this role does when the system is down or wrong
+  BLOCK referral coordinators, downtown clinic: nobody is named to tell these people their work is changing
+  BLOCK referral coordinators, downtown clinic: no date on which the people in this role are told
+  BLOCK referral coordinators, downtown clinic: no fallback: nobody has written what this role does when the system is down or wrong
+  BLOCK prior-authorization clinical reviewers: nobody in this role shaped the design; their hard cases are unknown
+  BLOCK prior-authorization clinical reviewers: nobody is named to tell these people their work is changing
+  BLOCK prior-authorization clinical reviewers: no date on which the people in this role are told
+  BLOCK prior-authorization clinical reviewers: no fallback: nobody has written what this role does when the system is down or wrong
+  BLOCK prior-authorization clinical reviewers: new tasks and no training
+  WARN  prior-authorization clinical reviewers: net load rises by +1.5 h a week per person and the sponsor has not been told
+  BLOCK clinic managers: nobody in this role shaped the design; their hard cases are unknown
+  WARN  clinic managers: the messenger (Michael Hart's office (email)) is not in their line; news about your own work should come from your own manager
+  WARN  clinic managers: told on day 126, 14 days before go-live (guidance: at least 21)
+  BLOCK clinic managers: no fallback: nobody has written what this role does when the system is down or wrong
+  BLOCK IT service desk: nobody in this role shaped the design; their hard cases are unknown
+  BLOCK IT service desk: nobody is named to tell these people their work is changing
+  BLOCK IT service desk: no date on which the people in this role are told
+  BLOCK IT service desk: no fallback: nobody has written what this role does when the system is down or wrong
+  BLOCK IT service desk: new tasks and no training
+  WARN  IT service desk: net load rises by +1.0 h a week per person and the sponsor has not been told
+  verdict: NOT READY to promise a go-live date

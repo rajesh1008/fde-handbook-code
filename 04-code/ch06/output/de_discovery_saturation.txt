@@ -1,0 +1,22 @@
+Shadowing saturation, Caldwell Mutual (paths seen in watched documents only)
+document-level: f1, f2 = paths seen in exactly 1, 2 documents; session-level: Q1, Q2 = paths seen in exactly 1, 2 sessions
+day sess  docs paths  f1  f2  Chao1  GT cov  Q1  Q2  Chao2  true unseen volume
+ 12    1    41     4   0   0    4.0  100.0%   4   0    4.0    5,340 (36.1%)
+ 14    2    82     7   0   0    7.0  100.0%   6   1   10.8      920 (6.2%)
+ 18    3   126     8   0   0    8.0  100.0%   5   3    9.7      500 (3.4%)
+ 19    4   159     9   0   1    9.0  100.0%   4   3   10.1      340 (2.3%)
+ 21    5   178    10   0   1   10.0  100.0%   5   2   12.7      110 (0.7%)
+ 22    6   202    10   0   1   10.0  100.0%   3   3   10.6      110 (0.7%)
+
+never seen in any shadowing session: P11 repair-estimate platform email (110/month)
+  the estimators cannot see it: no session sat where it arrives (outside the sampling frame)
+
+exception kinds in watched documents: 71 exceptions, 7 of 7 kinds seen
+   23  existing claim, not new
+   15  policy number missing or unreadable
+    9  loss date missing
+    8  wrong line of business
+    7  duplicate via a second door
+    5  several claims in one envelope
+    4  not a claim
+  f1=0 f2=0  Chao1=7.0  coverage=100.0%

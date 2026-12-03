@@ -1,0 +1,9 @@
+Weekly series (all twelve clinics): logged in vs active vs share of work
+  week 1: logged in 27%  active 5%  work through system 4%  accepted 56%
+  week 2: logged in 52%  active 16%  work through system 11%  accepted 63%
+  week 3: logged in 75%  active 30%  work through system 22%  accepted 67%
+  week 4: logged in 100%  active 46%  work through system 37%  accepted 72%
+  week 5: logged in 100%  active 59%  work through system 48%  accepted 75%
+  week 6: logged in 100%  active 70%  work through system 56%  accepted 78%
+  week 7: logged in 100%  active 73%  work through system 61%  accepted 80%
+  week 8: logged in 100%  active 73%  work through system 61%  accepted 80%

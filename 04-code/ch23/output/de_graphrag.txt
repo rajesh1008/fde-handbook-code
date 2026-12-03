@@ -1,0 +1,39 @@
+fieldkit.graphrag — stand-in freight-policy library (seed 12, labeled synthetic)
+Passages: 28  Entities: 19  Typed edges: 15  Questions: 9  k: 5
+These scores are this edition's designed corpus, not a published benchmark.
+
+category         vector    hop-1    hop-2      PPR   (recall@5)
+single            1.00    1.00    1.00    1.00
+multi             0.75    1.00    1.00    1.00
+unanswerable      0.00    1.00    1.00    1.00
+
+Per-question hits:
+  Q1 vector      recall=1.00  gold=P01  hits=P01,P27,P14,P06,P13  tokens=103
+  Q1 graph-hop2  recall=1.00  gold=P01  hits=P01,P21,P27,P06,P11  tokens=101  seeds=JURIS-EU
+  Q2 vector      recall=1.00  gold=P08  hits=P08,P07,P02,P27,P06  tokens=105
+  Q2 graph-hop2  recall=1.00  gold=P08  hits=P08,P07  tokens=42  seeds=POL-EU-WL-v3,CODE-WL-07
+  Q3 vector      recall=1.00  gold=P14  hits=P14,P01,P27,P13,P15  tokens=105
+  Q3 graph-hop2  recall=1.00  gold=P14  hits=P01,P15,P21,P14,P27  tokens=106  seeds=CODE-TH-02,JURIS-EU
+  Q4 vector      recall=1.00  gold=P20  hits=P28,P01,P20,P13,P21  tokens=102
+  Q4 graph-hop2  recall=1.00  gold=P20  hits=P20,P01,P21,P12,P06  tokens=100  seeds=GLOSSARY-NOTICE
+  Q5 vector      recall=0.50  gold=P01,P02  hits=P27,P02,P13,P06,P11  tokens=101
+  Q5 graph-hop2  recall=1.00  gold=P01,P02  hits=P01,P05,P21,P16,P02  tokens=106  seeds=CLASS-REEFER,JURIS-EU
+  Q6 vector      recall=0.50  gold=P05,P06  hits=P06,P11,P26,P15,P16  tokens=97
+  Q6 graph-hop2  recall=1.00  gold=P05,P06  hits=P16,P05,P06,P27,P02  tokens=101  seeds=CLASS-REEFER
+  Q7 vector      recall=1.00  gold=P26,P27  hits=P27,P26,P06,P08,P11  tokens=97
+  Q7 graph-hop2  recall=1.00  gold=P26,P27  hits=P01,P25,P21,P27,P26  tokens=104  seeds=CLASS-HAZMAT,JURIS-EU
+  Q8 vector      recall=1.00  gold=P10,P11  hits=P10,P11,P27,P01,P06  tokens=102
+  Q8 graph-hop2  recall=1.00  gold=P10,P11  hits=P10,P01,P21,P11,P27  tokens=105  seeds=CLASS-DRY,JURIS-EU
+  Q9 vector      recall=0.00  gold=∅  hits=P28,P01,P13,P21,P14  tokens=105
+  Q9 graph-hop2  recall=1.00  gold=∅  hits=∅  tokens=0
+
+Failure mode — unauthorized neighbor (Q5, 2-hop, EU adjuster):
+  Unauthorized passages touching the expanded nodes: P09
+  Leaked into top-5 if rank-then-filter (Q5 wording): none
+  Leaked into top-5 if rank-then-filter (Q5 + Rotterdam): P09
+  Pre-filter hits: P01,P05,P21,P16,P02
+
+Failure mode — stale edge (Q1, lifecycle off):
+  Superseded P03 (21-day window) in vector top-k: True
+  Superseded P03 in graph top-k: True
+  Superseded passages in the unfiltered graph pool: P03

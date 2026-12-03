@@ -1,0 +1,40 @@
+Solstice Decision Desk, case SD-1507, seed 15 (fieldkit.subeval 1.0)
+Labeled synthetic desk (Solstice Decision Desk, case SD-1507, seed 15). Not a Caldwell, Pennant, Greystone, Northline or Meridian event, and not a published benchmark.
+
+Insurance, language, week 0:
+  en: 32/680 error (4.71%), abstain 20/680 (2.94%), Wilson [3.35%, 6.57%], exact upper 6.27%, claim at 8%=True
+  es: 16/120 error (13.33%), abstain 10/120 (8.33%), Wilson [8.38%, 20.56%], exact upper 19.54%, claim at 8%=False
+  overall: 48/800 error (6.00%), abstain 30/800 (3.75%), Wilson [4.56%, 7.87%], exact upper 7.57%, claim at 8%=True
+Insurance, language, week 8 (Spanish-form change):
+  en: 32/680 error (4.71%), delta +0.00%, alarm=False (no alarm)
+  es: 34/120 error (28.33%), delta +15.00%, alarm=True (error rate rose 0.1500 (>= 0.05) with n=120)
+  overall: 66/800 error (8.25%), delta +2.25%, alarm=False (no alarm)
+Release gate, insurance language: week 0 released=False (aggregate True, subgroups False); week 8 released=False failed=['insurance.language.es', 'insurance.language.overall']
+
+Lending, income_band (same TPR and FPR, different prevalence and PPV):
+  prevalence high 80.00%, low 50.00%
+  TPR 0.9000 vs 0.9000 (equal=True); FPR 0.1000 vs 0.1000 (equal=True); PPV 0.9730 vs 0.9000 (equal=False)
+  can have equal TPR, FPR and PPV together: False
+Healthcare, clinic:
+  A: 20/400 error (5.00%), exact upper 7.18%, claim at 8%=True
+  B: 12/182 error (6.59%), exact upper 10.46%, claim at 8%=False
+  C: 3/18 error (16.67%), exact upper 37.67%, claim at 8%=False
+  overall: 35/600 error (5.83%), exact upper 7.66%, claim at 8%=True
+  clinic C cannot support an 8% claim at n=18: need 36 documents with zero errors; an 8% plan is n=220, c=24.
+Healthcare, language (under-abstention on other-language notes):
+  en: error 17/500 (3.40%), abstain 26/500 (5.20%)
+  other: error 18/100 (18.00%), abstain 4/100 (4.00%)
+  overall: error 35/600 (5.83%), abstain 30/600 (5.00%)
+Employment, job_family and contestability:
+  eng: error 12/250 (4.80%), declines 78
+  ops: error 18/150 (12.00%), declines 50
+  sales: error 8/100 (8.00%), declines 32
+  overall: error 38/500 (7.60%), declines 160
+  contest eng: 4/40 overturned (10.00%), median 9 days, missing path 0/78
+  contest ops: 14/40 overturned (35.00%), median 21 days, missing path 0/50
+  contest sales: 5/18 overturned (27.78%), median 16 days, missing path 8/32
+Contest lint: employment.job_family.sales: 8 of 32 declines have no contest path
+
+Eval-driven lint (es contract dropped): insurance.language.es: named group with no evaluation contract
+Eval-driven lint (full contracts, including undersized clinic C): healthcare.clinic.C: n=18 is below 36 needed to show error at most 8.00% with zero errors
+Documents with zero errors needed to show error at most 8%: 36

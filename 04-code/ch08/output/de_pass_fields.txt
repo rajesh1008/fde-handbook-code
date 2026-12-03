@@ -1,0 +1,7 @@
+C-03 counts fields, not documents: a 99% vs 98% plan needs 1567 independent fields (c = 22)
+  documents to score when fields share a document (ICC is a stand-in, not a Caldwell measurement)
+  fields sent per document    ICC 0.00  ICC 0.05  ICC 0.10  ICC 0.20
+  11                               143       214       285       428
+  7.7                              204       272       340       477
+  5.5                              285       350       414       542
+  design effect at 11 fields and ICC 0.10: 2.0

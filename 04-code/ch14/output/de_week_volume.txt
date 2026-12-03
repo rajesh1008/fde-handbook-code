@@ -1,0 +1,5 @@
+path         referrals   share   steps   share
+electronic         412   62.0%      25   50.0%
+fax                253   38.0%      25   50.0%
+both               665  100.0%      50  100.0%
+volume and step counts are the published two-clinic inventory; they were not visible in the days-15-to-18 walk

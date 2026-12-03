@@ -1,0 +1,27 @@
+fieldkit.longmem — 10-day stand-in memory log (seed 12, labeled synthetic)
+Writes accepted: 12  Expired by day 10: M03, M04
+These measurements are this edition's designed log, not a published engagement diary.
+
+Expiry probe (courtesy extension M03, TTL ends day 7):
+  Present in a day-6 retrieve: True
+  Present in a day-10 retrieve: False
+
+Entitlement probe (day 10, same query):
+  Adjuster memories: M06, M02, M07, M01, M10, M11, M12, M08, M09, M05
+  Intern memories:   M07, M01, M05
+  Visible to the adjuster, refused to the intern: M02, M06, M08, M09, M10, M11, M12
+
+Compaction drift (extractive stand-in, two passes):
+  Raw live tokens: 150  after pass 1: 50  after pass 2: 24
+  'Never quote a reserve figure' in raw: True
+  Present after pass 1: True
+  Present after pass 2: False
+
+Budgeted assembly vs naive dump vs trim-middle (budget 120 tokens):
+  budgeted     used=117  reserve_figure=True  temp_log=True  14-day=False  expired_courtesy=False  dropped_mem=M01,M05,M06,M07,M09,M10,M11,M12
+  budgeted-fifo used=118  reserve_figure=False  temp_log=True  14-day=True  expired_courtesy=False  dropped_mem=M02,M05,M06,M08,M09,M10,M11,M12
+  naive        used=116  reserve_figure=True  temp_log=True  14-day=True  expired_courtesy=False  dropped_mem=M07,M08,M09,M10,M11,M12
+  trim-middle  used=100  reserve_figure=True  temp_log=True  14-day=True  expired_courtesy=False  dropped_mem=M05,M06,M07,M08,M09,M10,M11,M12
+
+Write path (fail closed):
+  Refused with no ACL: 1  Refused with missing provenance: 1  Accepted: 0

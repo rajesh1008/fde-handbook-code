@@ -1,0 +1,2 @@
+Change-impact register v1 (revised): Greystone Health, pilot go-live day 140; 5 roles; 0 BLOCK, 0 WARN
+  verdict: ready to plan; warnings go in the weekly status

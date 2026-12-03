@@ -1,0 +1,7 @@
+Region-level lineage: one step of the Section 11.17 chain for a value read from a page image
+  value 14,250.00 <- PI-0417.pdf page 2 region (612, 1430, 980, 1488) via vlm-page-read (stand-in-vlm 2026-10, image sha256 9f2c6a7d...)
+    OCR tokens in the region: Total due: 14,250.00 USD -> supported
+  value 14,520.00 <- PI-0417.pdf page 2 region (612, 1430, 980, 1488) via vlm-page-read (stand-in-vlm 2026-10, image sha256 9f2c6a7d...)
+    OCR tokens in the region: Total due: 14,250.00 USD -> NOT supported: hold for a person
+
+Labeled synthetic (case PI-1121, seed 21): stand-in pages, model behavior and costs; not customer data, not an engagement event.

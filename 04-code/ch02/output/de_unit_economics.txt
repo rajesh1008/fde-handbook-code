@@ -1,0 +1,28 @@
+TWO LEDGERS, ONE DEPLOYMENT  Caldwell Mutual, production steady state, per month (fictional; profiles illustrative)
+workload: 14,800 docs/month, 9.53 hands-on min/doc before, $46/h; routine-only exception minutes 17.7
+labor before: 108.1k  subscription: 133.3k
+
+profile            STP  residual   avoided    other  cust net  vend cost vend mgn  signal
+deal sheet         85%     10.8k     97.4k    63.3k     27.3k      20.7k      84%  WATCH: customer value thin against the subscription
+field, month 3     43%     40.8k     67.3k    58.6k     -7.4k      20.9k      84%  AT RISK: vendor margin healthy, customer under water
+routine only       55%     72.6k     35.6k    43.3k    -54.5k      20.3k      85%  AT RISK: vendor margin healthy, customer under water
+field, tuned       74%     15.9k     92.3k    62.6k     21.5k      20.8k      84%  WATCH: customer value thin against the subscription
+
+break-even review share (customer net = 0, other inputs held):
+  deal sheet       not reached: positive even at the 95% ceiling
+  field, month 3   29%
+  routine only     none: under water at zero review
+  field, tuned     not reached: positive even at the 94% ceiling
+
+sweep, 'field, month 3' profile, review share 0% to 80%:
+  review 0%    customer net    13.0k   vendor margin 84%
+  review 10%   customer net     8.5k   vendor margin 84%
+  review 20%   customer net     3.9k   vendor margin 84%
+  review 30%   customer net    -0.6k   vendor margin 84%
+  review 40%   customer net    -5.2k   vendor margin 84%
+  review 50%   customer net    -9.7k   vendor margin 84%
+  review 60%   customer net   -14.2k   vendor margin 84%
+  review 70%   customer net   -18.8k   vendor margin 84%
+  review 80%   customer net   -23.3k   vendor margin 84%
+
+customer net per year: deal sheet 327.6k; field, month 3 -89.1k; routine only -653.5k; field, tuned 258.4k

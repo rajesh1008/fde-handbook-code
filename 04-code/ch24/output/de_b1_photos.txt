@@ -1,0 +1,10 @@
+Claim photos at intake (stand-in set, case VX-1321)
+  238 photos on 60 claims
+  below the 1280-pixel long-edge floor: 30 (ask for a sharper photo)
+  no capture metadata: 47 (recorded, not a signal)
+  capture time more than 14 days before the reported loss: 6 (question for the adjuster)
+  exact repeats inside one claim: 16 (deduplicated)
+  same image on two different claims: 2 pairs: WM-018-3 and WM-038-2; WM-032-2 and WM-047-1 (adjuster review)
+  accepted with no question: 201; routed to a person or back to the sender: 37
+
+Labeled synthetic (seed 21): stand-in insurer, users, calls and photos; not customer data, not an engagement event.

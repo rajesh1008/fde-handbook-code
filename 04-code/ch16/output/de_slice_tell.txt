@@ -1,0 +1,8 @@
+to tell a 80% rate from a 60% one (vendor and customer risk each 5%, illustrative):
+  items needed (n, c)           60  (pass if at most 17 are not successes)
+  vendor risk at 80%           4.3%
+  customer risk at 60%        4.1%
+  n=6   convenience sample, mailed first notices    not enough
+  n=20  gold-set plan, mailed first notices         not enough
+  n=60  items the plan needs in the stratum         enough
+the 20-file allocation is one third of the 60-item rule; the 6-file convenience count is one tenth

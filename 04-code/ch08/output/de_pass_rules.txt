@@ -1,0 +1,13 @@
+Rate criteria in the signed scope, read as pass rules on the set the scope names
+  criterion     bar   set    point rule    95% demonstration
+  C-01        97.0%   500   <= 15 wrong           <= 8 wrong
+  C-02        99.5%   500    <= 2 wrong           impossible   (n is at most 500: only matched documents count)
+  C-03        98.0%   unit is the field sent without review; n waits on OD-4 (see 'fields')
+  C-06        95.0%  2000  <= 100 wrong          <= 83 wrong
+C-01 on 500 documents: chance of passing at each true accuracy
+  true accuracy     point rule (<= 15)    demonstration (<= 8)
+  95%                             2.0%                    0.0%
+  96%                            15.1%                    0.2%
+  97%                            56.8%                    3.5%
+  98%                            95.3%                   33.1%
+  99%                           100.0%                   93.3%

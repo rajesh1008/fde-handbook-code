@@ -1,0 +1,6 @@
+Smallest plans that separate a good system from a bad one, 5% risk each way
+    good   bad      n    c  vendor risk  customer risk
+   98.0% 96.0%    781   22         4.6%           5.0%
+   98.0% 97.0%   2620   64         4.9%           5.0%
+   99.0% 98.0%   1567   22         4.8%           5.0%
+   99.5% 99.0%   3137   22         4.9%           5.0%

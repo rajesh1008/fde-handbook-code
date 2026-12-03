@@ -1,0 +1,106 @@
+Tamarack Inference Desk, case TI-1709, seed 17 (fieldkit.inference 1.0)
+Labeled synthetic (seed 17, case TI-1709): illustrative model shapes, stand-in accelerator cards and prices, a seeded arrival stream and designed quality counts; not a Caldwell, Greystone, Pennant, Northline, Meridian, Solstice or Larkspur event; not vendor specifications; not a published benchmark.
+SLO: time to first token p95 <= 2.0 s; time per output token p95 <= 80 ms
+
+1. Memory: weights + KV cache (max context 8,192 reserved per sequence)
+  T-8B     fp16  on 1 x G24: weights  16.00 GB, free    4.10 GB, KV 128 KiB/token -> 3 sequences
+  T-8B     int8  on 1 x G24: weights   8.12 GB, free   11.97 GB, KV 128 KiB/token -> 11 sequences
+  T-8B     int4  on 1 x G24: weights   4.12 GB, free   15.97 GB, KV 128 KiB/token -> 14 sequences
+  T-8B     fp16  on 1 x G80: weights  16.00 GB, free   54.50 GB, KV 128 KiB/token -> 50 sequences
+  T-8B-mha fp16  on 1 x G80: weights  16.00 GB, free   54.50 GB, KV 512 KiB/token -> 12 sequences
+  T-70B    fp16  on 1 x G80: weights 140.00 GB, free  -69.50 GB, KV 320 KiB/token -> 0 sequences  (does not fit)
+  T-70B    fp16  on 2 x G80: weights 140.00 GB, free    1.00 GB, KV 320 KiB/token -> 0 sequences  (does not fit)
+  T-70B    fp16  on 4 x G80: weights 140.00 GB, free  142.00 GB, KV 320 KiB/token -> 52 sequences
+  T-70B    int8  on 2 x G80: weights  71.09 GB, free   69.91 GB, KV 320 KiB/token -> 26 sequences
+  T-70B    int4  on 1 x G80: weights  36.09 GB, free   34.41 GB, KV 320 KiB/token -> 12 sequences
+  mean prompt 2,294 tokens, mean output 306 tokens (4,000 seeded requests)
+  95th-percentile prompt 4,826 tokens; 45 prompts clipped at 7,000 tokens
+  T-8B fp16 on 1 x G80: reserved-max 50 sequences (waste 66.6%), paged 164 (3.28x; fragmentation 0.29%)
+  plan lint T-70B fp16 on 2 x G80, 20 sequences: KV cache holds 1 sequence of 2,601 tokens; the plan needs 20
+  plan lint T-8B fp16 on 1 x G24, 20 sequences: KV cache holds 12 sequences of 2,601 tokens; the plan needs 20
+  plan lint T-8B int8 on 1 x G80, 64 sequences: ok
+
+2. Batching on T-8B fp16, 1 x G80 (step-time model)
+  batch   1: decode step  14.9 ms,     67 output tokens/s
+  batch   8: decode step  16.4 ms,    488 output tokens/s
+  batch  32: decode step  21.5 ms,  1,488 output tokens/s
+  batch  64: decode step  28.4 ms,  2,257 output tokens/s
+  batch 128: decode step  42.0 ms,  3,045 output tokens/s
+  prefill of a 2,000-token prompt: 178 ms
+  prefill of long prompts: T-8B int8 on 1 x G24, p95 prompt 1.43 s; T-8B int8 on 1 x G24, 7,000-token prompt 2.07 s; T-70B int8 on 2 x G80, p95 prompt 1.88 s
+  highest rate meeting the SLO by batch cap: 8: 0.75 req/s, 16: 1.25 req/s, 32: 2.00 req/s, 64: 2.50 req/s, 128: 2.50 req/s
+  Little's law (batch cap 64): rate, observed L, lambda x W, W, p95 TTFT, p95 TPOT, SLO
+    1.00 req/s  L=   6.7  lambdaW=   6.7  W=   6.7 s    0.54 s   26.4 ms  meets
+    2.00 req/s  L=  19.8  lambdaW=  19.8  W=  10.1 s    0.83 s   43.9 ms  meets
+    2.50 req/s  L=  34.6  lambdaW=  34.9  W=  14.2 s    1.00 s   62.7 ms  meets
+    3.50 req/s  L= 185.5  lambdaW= 215.7  W=  63.1 s   81.22 s   79.5 ms  misses
+
+3. Quantized builds are model changes (paired, per slice, 600 expert documents)
+  int8: PASS; overall 0.33 points below fp16
+    prose    n=360  fp16 339  int8 338  discordant 4/3 p=1.0000 no detectable difference
+    tables   n=120  fp16 102  int8 102  discordant 2/2 p=1.0000 no detectable difference
+    long     n=120  fp16 106  int8 105  discordant 2/1 p=1.0000 no detectable difference
+    overall  n=600  fp16 547  int8 545  discordant 8/6 p=0.7905 no detectable difference
+  int4: FAIL; overall 2.83 points below fp16
+    prose    n=360  fp16 339  int4 338  discordant 6/5 p=1.0000 no detectable difference
+    tables   n=120  fp16 102  int4 89   discordant 14/1 p=0.0010 A better
+    long     n=120  fp16 106  int4 103  discordant 5/2 p=0.4531 no detectable difference
+    overall  n=600  fp16 547  int4 530  discordant 25/8 p=0.0046 A better
+    fail: tables: fp16 better (14 vs 1 discordant, p=0.0010)
+    fail: overall: fp16 better (25 vs 8 discordant, p=0.0046)
+    fail: overall: 2.83 points below fp16 (limit 1.0)
+
+4. Configurations at the SLO (batch cap 64); per-token endpoint $2.11 per 1,000 requests
+  T-8B fp16 on 1 x G80       max 2.50 req/s  $4.10/h  $0.456/1k at full use  break-even use 22%
+  T-8B int8 on 1 x G80       max 2.75 req/s  $4.10/h  $0.414/1k at full use  break-even use 20%
+  T-8B int4 on 1 x G80       max 2.75 req/s  $4.10/h  $0.414/1k at full use  break-even use 20%  (not eligible)
+  T-8B fp16 on 1 x G48       max 0.50 req/s  $1.60/h  $0.889/1k at full use  break-even use 42%
+  T-8B int8 on 1 x G48       max 0.75 req/s  $1.60/h  $0.593/1k at full use  break-even use 28%
+  T-8B int8 on 1 x G24       misses the SLO at 0.25 req/s, the lowest rate tried  $0.90/h
+  T-70B int8 on 2 x G80      misses the SLO at 0.25 req/s, the lowest rate tried  $8.20/h  (not eligible)
+  T-70B fp16 on 4 x G80      max 0.75 req/s  $16.40/h  $6.074/1k at full use  break-even use never (over 100%)  (not eligible)
+  selection (zone-safe schedule + commitment; rework of extra errors against fp16 at $2.10 each):
+    T-8B fp16 on 1 x G80       compute $  7,679  extra rework $      0  total $  7,679
+    T-8B int8 on 1 x G80       compute $  7,335  extra rework $ 47,835  total $ 55,169
+    T-8B fp16 on 1 x G48       compute $ 11,800  extra rework $      0  total $ 11,800
+    T-8B int8 on 1 x G48       compute $  8,238  extra rework $ 47,835  total $ 56,073
+  int8 against fp16 on G80: compute saving $344/month; rework if the 0.33-point point estimate is real $47,835/month; at the gate's 1.0-point limit $143,504/month; break-even loss 0.002 points
+  chosen: T-8B fp16 on 1 x G80
+
+5. Capacity and failover: peak 7.83 req/s, 2.50 per replica -> N=4, N+1=5, zone-safe=8
+  normal               1.96 req/s per replica, worst of 3 streams: p95 TTFT    0.91 s, p95 TPOT  47.8 ms -> meets
+  n_lose_one           2.61 req/s per replica, worst of 3 streams: p95 TTFT    1.57 s, p95 TPOT  82.4 ms -> misses
+  n_plus_1_lose_one    1.96 req/s per replica, worst of 3 streams: p95 TTFT    1.12 s, p95 TPOT  54.0 ms -> meets
+  n_plus_1_lose_zone   3.92 req/s per replica, worst of 3 streams: p95 TTFT  224.04 s, p95 TPOT  82.7 ms -> misses
+  zone_safe_lose_zone  1.96 req/s per replica, worst of 3 streams: p95 TTFT    0.99 s, p95 TPOT  52.9 ms -> meets
+  in flight per replica at peak (Little: lambda x W): 20 requests
+  cold start: chosen 53 s, T-8B fp16 53 s, T-70B fp16 157 s (load 1.2 GB/s + 40 s warm-up); detection draft 30 s, revised 10 s
+  route lint, draft:
+    public: fallback vendor answers with model vendor/hosted-m-2026-10, which has not passed the evaluation gate
+    restricted: vendor is outside the boundary and restricted data may not leave it
+    restricted: fallback vendor answers with model vendor/hosted-m-2026-10, which has not passed the evaluation gate
+    health: breaker_open_s not set
+  route lint, revised: ok
+  restricted peak 3.13 req/s -> 2 replicas in region-1, 4 to survive a zone
+
+6. Monthly economics at 6,833,502 requests (stand-in prices; ownership $2,720/month)
+  per-token endpoint for everything (refused: restricted)  compute $ 14,429  total $ 14,429  not zone-safe
+  always-on zone-safe (8)                                  compute $ 23,944  total $ 26,664  survives a zone
+  always-on N+1 (5)                                        compute $ 14,965  total $ 17,685  not zone-safe
+  scheduled N+1 (need + 1, floor 2)                        compute $  7,880  total $ 10,600  not zone-safe
+  scheduled N+1 + commitment                               compute $  5,785  total $  8,505  not zone-safe
+  scheduled zone-safe (2 x need, floor 2)                  compute $  9,774  total $ 12,494  survives a zone
+  scheduled zone-safe + commitment                         compute $  7,679  total $ 10,399  survives a zone
+  zone-safe hourly need (business day): [2, 2, 2, 2, 2, 2, 2, 4, 6, 6, 6, 8, 6, 6, 8, 6, 6, 4, 2, 2, 2, 2, 2, 2]
+  commitment on the zone-safe schedule: best 2 committed replicas (on-demand only $9,774, with commitment $7,679); share of the month replica k runs: 1: 100%, 2: 100%, 3: 32%, 4: 32%, 5: 26%, 6: 26%, 7: 6%, 8: 6%
+  split: restricted private $7,816 + others per-token $8,658 = $16,474; restricted $2.86/1k against $2.11/1k per-token
+  utilization achieved by the zone-safe scheduled plan: 32%; blended $1.52/1k
+  crossover with per-token, always-on N+1 (5): 8,375,247 requests/month
+  crossover with per-token, always-on zone-safe (8): 12,627,515 requests/month
+  crossover with per-token, scheduled zone-safe + commitment: 4,924,892 requests/month
+  fp16: error 8.83%, $0.456/1k requests, $203.97 per 1k correct documents incl. rework
+  int8: error 9.17%, $0.414/1k requests, $212.38 per 1k correct documents incl. rework
+  int4: error 11.67%, $0.414/1k requests, $277.83 per 1k correct documents incl. rework
+  showback: claims-ops 3.14M $4,784, underwriting 1.85M $2,808, legal 0.62M $936, customer-care 0.48M $728, (untagged) 0.75M $1,144
+    flag: untagged spend 11% exceeds 5%: no chargeback until every caller sends a cost-center tag
+  anomaly check: total flags days [19]; by center customer-care [19]; day 19 total 263,035 vs weekday median 229,496
