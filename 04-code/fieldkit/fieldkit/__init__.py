@@ -134,3 +134,4 @@ from . import finetune  # noqa: F401,E402
 from . import service  # noqa: F401,E402
 from . import redteam  # noqa: F401,E402  (v4.4, Chapter 36)
 from . import playbooks  # noqa: E402,F401
+from . import procurement  # noqa: E402,F401  (DE-023, Chapter 22)

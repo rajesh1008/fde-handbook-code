@@ -1,0 +1,13 @@
+=== Lab 6: Change-Triggered Reapproval vs Continuous Delivery (AC-2234, synthetic) ===
+
+[CH-2201 within_approved_envelope] continuous_delivery_allowed=True invalidated=[]
+  note: CH-2201: continuous delivery permitted within approved envelope (envelope-check:sha991)
+
+[CH-2202 model_version_swap] continuous_delivery_allowed=False invalidated=['Build Complete', 'Shadow Exit', 'Model-Risk Approval', 'Live Stable']
+  Architecture Review    | PASSED                
+  Build Complete         | REAPPROVAL_REQUIRED   
+  Shadow Exit            | REAPPROVAL_REQUIRED   
+  Model-Risk Approval    | REAPPROVAL_REQUIRED   
+  Live Stable            | REAPPROVAL_REQUIRED   
+
+[CH-2203 new_write_tool_or_connector] continuous_delivery_allowed=False invalidated=['Architecture Review', 'Build Complete', 'Shadow Exit', 'Model-Risk Approval', 'Live Stable']

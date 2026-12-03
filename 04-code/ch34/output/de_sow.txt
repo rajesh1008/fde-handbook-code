@@ -1,0 +1,19 @@
+=== Lab 2: Statement of Work Acceptance & Dependency Checker (AC-2234, synthetic) ===
+
+[v1] AC-2234-SOW-v1 | model=fixed_fee | total=$420,000 | at_risk=$420,000 | findings=14 | pass=False
+  - SOW3_SUBJECTIVE_ACCEPTANCE [M1]: milestone 'Discovery & architecture blueprint' uses subjective or empty acceptance criterion
+  - SOW4_DISCRETIONARY_PAYMENT [M1]: milestone 'Discovery & architecture blueprint' ties payment ($90,000) to unilateral customer discretion
+  - SOW5_NO_DEEMED_ACCEPTANCE [M1]: milestone 'Discovery & architecture blueprint' has no deemed-acceptance clock; silence freezes revenue
+  - SOW5_NO_DEEMED_ACCEPTANCE [M2]: milestone 'Connector build & shadow harness' has no deemed-acceptance clock; silence freezes revenue
+  - SOW7_UNDECLARED_DEPENDENCY [M2]: references undeclared dependency 'DEP-DATA'
+  - SOW3_SUBJECTIVE_ACCEPTANCE [M3]: milestone 'Production pilot & handover' uses subjective or empty acceptance criterion
+  - SOW4_DISCRETIONARY_PAYMENT [M3]: milestone 'Production pilot & handover' ties payment ($180,000) to unilateral customer discretion
+  - SOW5_NO_DEEMED_ACCEPTANCE [M3]: milestone 'Production pilot & handover' has no deemed-acceptance clock; silence freezes revenue
+  - SOW7_UNDECLARED_DEPENDENCY [M3]: references undeclared dependency 'DEP-DATA'
+  - SOW8_UNOWNED_DEPENDENCY [DEP-IAM]: customer dependency 'DEP-IAM' has no named owner
+  - SOW9_NO_SLIP_REMEDY [DEP-IAM]: dependency 'DEP-IAM' has no excusable-delay or cost-adjustment remedy if customer slips
+  - SOW9_NO_SLIP_REMEDY [DEP-VPN]: dependency 'DEP-VPN' has no excusable-delay or cost-adjustment remedy if customer slips
+  - SOW10_NO_CHANGE_CONTROL [AC-2234-SOW-v1]: no written change-request process in SOW
+  - SOW13_INCOMPLETE_EXIT [AC-2234-SOW-v1]: exit handover duration or exportable artifact list is missing
+
+[v2] AC-2234-SOW-v2 | model=phased_fixed | total=$420,000 | at_risk=$0 | findings=0 | pass=True

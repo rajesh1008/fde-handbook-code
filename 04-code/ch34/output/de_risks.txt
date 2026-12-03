@@ -1,0 +1,21 @@
+=== Lab 3: Contractual IP Ownership, Liability & Risk Register (AC-2234, synthetic) ===
+
+[v1] action_tier=autonomous_financial | general_cap=UNCAPPED | super_cap=NONE | findings=14 | open_high=2 | pass=False
+  - IP1_MISSING_CLASS [customer_data]: IP schedule omits asset class 'customer_data'
+  - IP2_AMBIGUOUS_OWNERSHIP [customer_configs]: owner is 'joint_ambiguous' (joint IP creates licensing deadlocks)
+  - IP4_EXIT_LOCKIN [customer_configs]: 'customer_configs' is not marked exportable at contract exit
+  - IP2_AMBIGUOUS_OWNERSHIP [prompts_workflows]: owner is 'joint_ambiguous' (joint IP creates licensing deadlocks)
+  - IP4_EXIT_LOCKIN [prompts_workflows]: 'prompts_workflows' is not marked exportable at contract exit
+  - IP2_AMBIGUOUS_OWNERSHIP [fine_tuned_weights]: owner is 'unspecified' (joint IP creates licensing deadlocks)
+  - IP3_TRAINING_UNRESTRICTED [fine_tuned_weights]: 'fine_tuned_weights' lacks explicit restriction against vendor cross-customer model training
+  - IP3_TRAINING_UNRESTRICTED [model_outputs]: 'model_outputs' lacks explicit restriction against vendor cross-customer model training
+  - LIAB1_UNCAPPED [general_cap]: general liability cap is uncapped or unspecified
+  - LIAB3_UNBOUNDED_AUTONOMOUS_RISK [super_cap]: autonomous financial action tier lacks an explicit super-cap and action-bound indemnity structure
+  - LIAB4_NO_PROBABILISTIC_DISCLAIMER [warranty]: contract omits explicit non-determinism / probabilistic-output warranty boundary for legal review
+  - RISK1_UNOWNED [R-01]: risk 'R-01' has no named owner
+  - RISK2_HIGH_NO_MITIGATION [R-01]: open high-severity risk 'R-01' has no written mitigation
+  - RISK2_HIGH_NO_MITIGATION [R-02]: open high-severity risk 'R-02' has no written mitigation
+  counsel_review_required=True
+
+[v2] action_tier=bounded_write | general_cap=$600,000 | super_cap=$1,800,000 | findings=0 | open_high=0 | pass=True
+  counsel_review_required=True

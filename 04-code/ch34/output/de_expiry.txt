@@ -1,0 +1,17 @@
+=== Lab 5: Conditional Approval with Expiry & Cascade (AC-2234, synthetic) ===
+State at day 95 (Shadow Exit conditional on C-FAX due day 100):
+  Architecture Review    | PASSED                 | day=15   | open_conds=0 | pack=v1.0#b65105669b1623e6
+  Build Complete         | PASSED                 | day=40   | open_conds=0 | pack=v1.1#7a212d0dcb1a61a6
+  Shadow Exit            | PASSED_WITH_CONDITIONS | day=65   | open_conds=1 | pack=v1.2#b88da9bcf6314d99
+  Model-Risk Approval    | PASSED                 | day=70   | open_conds=0 | pack=v1.3#c4331d7a28e32985
+  Live Stable            | PASSED                 | day=95   | open_conds=0 | pack=v1.4#ac8f4d6f9de3e3df
+production_authorized(day 95) = True
+
+Evaluated at day 101 (C-FAX unclosed past due day 100):
+  EXPIRED: Shadow Exit (expired conditions: C-FAX)
+  Architecture Review    | PASSED                 | day=15   | open_conds=0
+  Build Complete         | PASSED                 | day=40   | open_conds=0
+  Shadow Exit            | EXPIRED                | day=65   | open_conds=1
+  Model-Risk Approval    | REAPPROVAL_REQUIRED    | day=70   | open_conds=0
+  Live Stable            | REAPPROVAL_REQUIRED    | day=95   | open_conds=0
+production_authorized(day 101) = False

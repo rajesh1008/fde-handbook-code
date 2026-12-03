@@ -1,0 +1,24 @@
+=== Lab 4: Five-Gate State Machine & Failure Injections (AC-2234, synthetic) ===
+
+[INJECT 1. Missing approver (committee name)] -> ok=False state=BLOCKED
+  REJECT: MISSING_APPROVER: approver must be a named individual
+  REJECT: UNAUTHORIZED_SIGNER: 'Architecture Team' is not in delegated signer roster for 'Architecture Review'
+
+[INJECT 2. Vendor signing customer gate + wrong role] -> ok=False state=BLOCKED
+  REJECT: WRONG_ORG: gate 'Architecture Review' must be signed by customer, not 'vendor'
+  REJECT: OUTSIDE_DELEGATED_AUTHORITY: role 'Vendor FDE' not in ('Enterprise Architect', 'CISO')
+  REJECT: UNAUTHORIZED_SIGNER: 'Maya Lin' is not in delegated signer roster for 'Architecture Review'
+
+[INJECT 3. Stale evidence (44d > 30d limit)] -> ok=False state=BLOCKED
+  REJECT: STALE_EVIDENCE: pack age 44d exceeds 30d limit for 'Architecture Review'
+
+[INJECT 4. Out-of-order Build Complete before Architecture Review passes] -> ok=False state=BLOCKED
+  REJECT: OUT_OF_ORDER: earlier gate 'Architecture Review' is BLOCKED
+
+[INJECT 5. Non-customer proof + unowned condition + unaccepted residual risk] -> ok=False state=BLOCKED
+  REJECT: NON_CUSTOMER_EVIDENCE: outcome gates require customer-measured evidence
+  REJECT: UNOWNED_CONDITION: condition 'C-BAD' lacks a named owner
+  REJECT: INVALID_CONDITION_EXPIRY: condition 'C-BAD' needs due_day > eval_day
+  REJECT: UNACCEPTED_RESIDUAL_RISK: 'RR-BAD' has no named acceptor
+  REJECT: RESIDUAL_RISK_SCHEDULE: 'RR-BAD' missing accepted_day or future review_day
+  REJECT: RESIDUAL_RISK_NO_CONTROL: 'RR-BAD' names no compensating control

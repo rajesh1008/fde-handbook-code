@@ -1,0 +1,8 @@
+=== Lab 7: Procurement Delay & Commercial Impact (AC-2234, synthetic) ===
+Scenario                                   | Days |    Carry $ |  PV Loss $ |    Renew $ |     Total $ | Eff Renew
+----------------------------------------------------------------------------------------------------------------
+Baseline (0d delay)                        |    0 |       0.00 |       0.00 |       0.00 |        0.00 |    85.0%
+Security questionnaire loop (+30d)         |   30 |  56,250.00 |   7,022.80 |  16,200.00 |   79,472.80 |    82.0%
+Redline & IP impasse (+60d)                |   60 | 112,500.00 |  13,990.80 |  32,400.00 |  158,890.80 |    79.0%
+Missing sponsor / MRM stall (+90d)         |   90 | 168,750.00 |  20,904.43 |  48,600.00 |  238,254.43 |    76.0%
+Multi-quarter procurement freeze (+120d)   |  120 | 225,000.00 |  27,764.10 |  64,800.00 |  317,564.10 |    73.0%
